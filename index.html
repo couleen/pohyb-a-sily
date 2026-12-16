@@ -14,18 +14,18 @@ nav{align-self:start;position:sticky;top:1rem;max-height:calc(100vh - 2rem);over
 .app{min-width:0}.guide{margin:0 0 1.7rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.65rem;background:white}.guide p{margin:.55em 0 0}.lesson{scroll-margin:1rem}.lesson[hidden]{display:none}
 figure{margin:1rem 0;background:white;border:1px solid var(--line);border-radius:.8rem;padding:.8rem}canvas{width:100%;height:auto;display:block}figcaption{font-size:.92rem;color:var(--muted);padding:.45rem .25rem 0}.formula{font-size:1.16rem;font-weight:700;background:var(--wash);border-left:4px solid var(--green);padding:.6rem .8rem}.vec{display:inline-block;position:relative;padding-top:.27em;line-height:1}.vec::before{content:"→";position:absolute;left:50%;top:-.28em;transform:translateX(-50%);font-size:.77em;font-weight:600;line-height:1}.scope{font-size:.92rem;color:var(--muted)}.scope strong{color:var(--ink)}.examples{display:grid;gap:.65rem}.example,.practice{border:1px solid var(--line);border-radius:.6rem;background:white;padding:.8rem 1rem}.example ol{padding-left:1.35rem;margin:.5rem 0}.practice{margin-top:1rem;background:#fff8e9}.practice form{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.7rem 0}.practice input{max-width:12rem;border-radius:.35rem;border:1px solid #667e75;padding:.45rem}.feedback{font-weight:750}.feedback:empty{display:none}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.sliders label{font-size:.91rem}.sliders input{width:100%;display:block;accent-color:var(--green)}.chapter-nav{display:flex;justify-content:space-between;margin-top:1.4rem;gap:.6rem}footer{margin-top:2rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;font-size:.92rem}.print-only{display:none}
 @media(max-width:780px){.hero{padding:2rem 1.2rem}.shell{display:block}nav{position:static;max-height:none;margin-bottom:1.3rem}nav ol{display:grid;grid-template-columns:repeat(2,1fr);margin:.35rem 0}nav a{font-size:.91rem}.sliders{grid-template-columns:1fr}}
-@page{size:A4;margin:16mm}
-@media print{body{background:white;color:#101a1d;font-size:11pt}.hero,.guide,nav,footer,.chapter-nav,.screen-only,.sliders,.practice form{display:none!important}.shell{display:block;padding:0;max-width:none}.lesson[hidden],.lesson{display:block!important}.print-only{display:block}.page{break-after:page}.lesson:last-child .page:last-child{break-after:auto}.page h2{font-size:28pt}.page h3{margin-top:1rem}.page figure{max-width:160mm}.example,.practice,figure{break-inside:avoid}.example summary{list-style:none}.example summary::-webkit-details-marker{display:none}.formula,.practice{-webkit-print-color-adjust:exact;print-color-adjust:exact}.practice details{display:none}.sources-print{font-size:9pt;color:#485e64}}
+.glossary{margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--line);scroll-margin-top:1rem}.glossary-links{display:flex;flex-wrap:wrap;gap:.45rem}.glossary-links a,.glossary-nav{padding:.35rem .65rem;background:var(--wash);border-radius:.35rem;font-weight:650}.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1rem}.glossary-grid section{background:white;border:1px solid var(--line);border-radius:.65rem;padding:1rem;scroll-margin-top:1rem}.glossary dt{font-weight:750;margin-top:.85rem}.glossary dd{margin:.18rem 0 .65rem}.glossary dt,.glossary dd{break-inside:avoid}.glossary-nav{display:inline-block}@page{size:A4;margin:16mm}
+@media print{body{background:white;color:#101a1d;font-size:11pt}.hero,.guide,nav,footer,.chapter-nav,.screen-only,.sliders,.practice form{display:none!important}.shell{display:block;padding:0;max-width:none}.lesson[hidden],.lesson{display:block!important}.print-only{display:block}.page{break-after:page}.lesson:last-child .page:last-child{break-after:auto}.page h2{font-size:28pt}.page h3{margin-top:1rem}.page figure{max-width:160mm}.example,.practice,figure{break-inside:avoid}.example summary{list-style:none}.example summary::-webkit-details-marker{display:none}.formula,.practice{-webkit-print-color-adjust:exact;print-color-adjust:exact}.practice details{display:none}.glossary{break-before:page;border:0;margin:0;padding:0}.glossary-grid{display:block}.glossary-grid section{border:0;padding:0}.glossary-links{display:none}footer{display:block!important;break-inside:avoid}}
 </style>
 <body>
 <header class="hero">
 <div class="eyebrow">Mechanika · první ročník SŠ</div>
 <h1>Pohyb a síly</h1>
 <p>Od prvního grafu rychlosti až po srážky a tření. Začni zrychlováním a brzděním, pak si vyber, co chceš procvičit.</p>
-<div class="actions"><a class="action" href="#lekce-3">Otevřít zrychlování a brzdění</a><button type="button" class="secondary" id="print">Vytisknout všech 11 lekcí</button></div>
+<div class="actions"><a class="action" href="#lekce-3">Otevřít zrychlování a brzdění</a><button type="button" class="secondary" id="print">Vytisknout lekce a slovník</button></div>
 </header>
 <div class="shell">
-<nav aria-label="Obsah lekcí"><h2>Obsah</h2><ol id="toc"></ol></nav>
+<nav aria-label="Obsah lekcí"><h2>Obsah</h2><ol id="toc"></ol><a class="glossary-nav" href="#slovnik">Slovník pojmů</a></nav>
 <main class="app">
 <details class="guide"><summary>Jak se učit ve dvojici · 20 minut</summary>
 <p><strong>5 min · Odhad.</strong> Začni v lekci 3. Nastav 15 m/s, 0 m/s a 10 s. Nech Terezku předem říct, jak bude čára vypadat, kde auto zastaví a co v grafu znamená plocha.</p>
@@ -34,50 +34,284 @@ figure{margin:1rem 0;background:white;border:1px solid var(--line);border-radius
 </details>
 <div id="lessons"></div>
 <div class="chapter-nav screen-only" id="pager"></div>
-<footer>
-<h3>Jak materiál odpovídá škole</h3>
-<p>Pořadí 11 okruhů vychází z první fotky. V lekcích 2 a 3 jsou přepracované příklady z poznámek. G označuje čtyřleté gymnázium, SOV střední odborné vzdělávání. RVP stanovuje obsah pro celý obor a ročník i hloubku určuje konkrétní ŠVP. Srovnání používá příklady gymnaziálních osnov a oborových RVP.</p>
-<p><a href="https://edu.gov.cz/dokumenty/rvp-ramcove-vzdelavaci-programy/rvp-g-ramcove-vzdelavaci-programy-pro-gymnazia/">MŠMT · RVP pro gymnázia</a> · <a href="https://www.gymozart.cz/soubory/2025/svp2025.pdf#page=137">Gymnázium Brno, Mozartova · první ročník</a> · <a href="https://portal.csicr.cz/Files/Get/334720e7-d618-4cd8-8bca-e6da7e4c282d#page=95">ČŠI · příklad ŠVP G4</a> · <a href="https://edu.gov.cz/dokumenty/rvp-ramcove-vzdelavaci-programy/rvp-sov-ramcove-vzdelavaci-programy-stredniho-odborneho-vzdelavani/databaze-rvp-sov-od-1-9-2023/">MŠMT · databáze oborových RVP SOV</a></p>
-<p><a href="https://www.spspb.cz/wp-content/uploads/2020/05/RVP-2641M01-Elektrotechnika.pdf#page=30">RVP · elektrotechnika, varianta A</a> · <a href="https://www.spsemoh.cz/static/forms/svp_Elektro_unor_2023.pdf#page=125">ŠVP · elektrotechnika</a> · <a href="https://www.sou-skoda.cz/documents/d/sou-skoda/25-svp-strojni-mechanik?download=true#page=55">Škoda Auto · strojní mechanik, první ročník</a> · <a href="https://portal.csicr.cz/Files/Get/0648288f-fabf-453f-a2b1-07470028b033#page=132">ČŠI · sociální činnost, první ročník</a></p></footer>
+<section id="slovnik" class="glossary" aria-labelledby="slovnik-nadpis">
+<h2 id="slovnik-nadpis">Slovník pojmů</h2>
+<p>Vyber oblast nebo použij hledání v prohlížeči. U každého pojmu najdeš krátkou definici a příklad.</p>
+<div class="glossary-links"><a href="#veliciny">Veličiny a směr</a><a href="#pohyb">Pohyb a grafy</a><a href="#sily">Síly a hybnost</a></div>
+<div class="glossary-grid">
+<section id="veliciny">
+<h3>Veličiny a směr</h3>
+<dl>
+<dt>Fyzikální veličina</dt><dd>Měřitelná vlastnost nebo popis děje. Například délka lavice je 1,2 m. Číslo 1,2 je hodnota a metr je jednotka.</dd>
+<dt>Skalární veličina</dt><dd>Veličina, kterou určuje číselná hodnota a případně jednotka. Příklady jsou hmotnost 3 kg, čas 5 s a dráha 20 m.</dd>
+<dt>Vektorová veličina</dt><dd>Veličina, u níž záleží také na směru. Šipka síly může například znázorňovat 10 N doprava. Síla 10 N doleva je jiný vektor.</dd>
+<dt>Složky vektoru</dt><dd>Části vektoru ve směrech zvolených os. Posunutí o 3 m na východ a 4 m na sever má velikost 5 m.</dd>
+<dt>Výslednice</dt><dd>Vektorový součet. Jestliže na vozík působí 10 N doprava a 6 N doleva, výslednice těchto sil je 4 N doprava.</dd>
+<dt>Vztažná soustava</dt><dd>Místo a osy, vůči nimž popisuješ polohu a pohyb. Vůči sedadlu v jedoucím vlaku sedíš v klidu, vůči nástupišti jedeš.</dd>
+</dl></section>
+<section id="pohyb">
+<h3>Pohyb a grafy</h3>
+<dl>
+<dt>Trajektorie, dráha a posunutí</dt><dd>Trajektorie je čára, kterou těleso opisuje. Dráha je délka projeté části trajektorie. Posunutí je šipka od startu k cíli. Po jednom kole dlouhém 400 m je dráha 400 m a posunutí nulové.</dd>
+<dt>Rychlost a velikost rychlosti</dt><dd>Vektor rychlosti říká, jak rychle a kterým směrem se těleso pohybuje. Tachometr ukazuje velikost rychlosti. Auto může projet zatáčkou při stále stejné hodnotě na tachometru a jeho vektor rychlosti se přitom mění.</dd>
+<dt>Průměrná velikost rychlosti</dt><dd>Celková dráha dělená celkovým časem. Když ujedeš 120 m za 10 s, vyjde 12 m/s. Průměrná rychlost jako vektor se počítá z posunutí a času.</dd>
+<dt>Zrychlení</dt><dd>Udává, jak rychle se mění vektor rychlosti. Z 6 na 18 m/s za 10 s ve stejném směru odpovídá průměrnému zrychlení 1,2 m/s². Zrychlení může měnit i samotný směr rychlosti.</dd>
+<dt>Rovnoměrný pohyb a rovnoměrně zrychlený pohyb</dt><dd>Při rovnoměrném pohybu je velikost rychlosti stálá. Při rovnoměrně zrychleném přímočarém pohybu se rychlost mění o stejnou hodnotu za každou sekundu. Například 2, 4 a 6 m/s v po sobě jdoucích sekundách.</dd>
+<dt>Graf rychlosti v čase</dt><dd>Vodorovná osa ukazuje čas, svislá rychlost. Sklon přímky je zrychlení. Při pohybu v kladném směru plocha pod grafem udává dráhu. Když graf přejde pod osu, pro dráhu se sčítají velikosti ploch na obou stranách osy.</dd>
+<dt>Volný pád a tíhové zrychlení</dt><dd>Volný pád je pohyb působením tíhového pole bez odporu vzduchu. U zemského povrchu míří tíhové zrychlení dolů a má velikost přibližně 9,81 m/s².</dd>
+<dt>Perioda a frekvence</dt><dd>Perioda je doba jednoho opakování, frekvence počet opakování za sekundu. Kolo s periodou 0,5 s udělá dvě otáčky za sekundu, má tedy frekvenci 2 Hz.</dd>
+<dt>Dostředivé zrychlení</dt><dd>Složka zrychlení mířící do středu kružnice. Mění směr rychlosti. Při rovnoměrném pohybu po kružnici platí a<sub>d</sub> = v²/r.</dd>
+</dl></section>
+<section id="sily">
+<h3>Síly a hybnost</h3>
+<dl>
+<dt>Síla</dt><dd>Vektorová veličina popisující působení jednoho tělesa na druhé. Může těleso deformovat nebo spolu s ostatními silami změnit jeho pohyb. Jednotka je newton (N).</dd>
+<dt>Hmotnost</dt><dd>Vyjadřuje mimo jiné, jak velkou změnu pohybu vyvolá zadaná síla. Stejná výsledná síla udělí tělesu o dvojnásobné hmotnosti poloviční zrychlení. Jednotka je kilogram (kg).</dd>
+<dt>Gravitační síla a tíhová síla</dt><dd>Gravitační silou Země přitahuje těleso. Tíhová síla u povrchu Země zahrnuje i malý vliv jejího otáčení. Míří přibližně svisle dolů a její velikost je mg. Působí na těleso.</dd>
+<dt>Tíha</dt><dd>Síla, kterou těleso vlivem tíhového pole působí na podložku nebo závěs. Kniha položená na stole tlačí na stůl svou tíhou. Při volném pádu je tíha nulová, protože těleso netlačí na podložku ani netáhne za závěs. Tíhová síla na těleso přitom dál působí.</dd>
+<dt>Normálová síla</dt><dd>Síla, kterou podložka působí na těleso kolmo ke svému povrchu. Stůl tlačí na knihu vzhůru. Kniha současně tlačí na stůl dolů.</dd>
+<dt>Třecí síla</dt><dd>Působí proti vzájemnému klouzání povrchů nebo proti jeho vzniku. Při posouvání krabice po podlaze míří smykové tření proti pohybu krabice vůči podlaze.</dd>
+<dt>Setrvačnost</dt><dd>Vlastnost tělesa zachovávat svůj stav pohybu při nulové výslednici sil. Při prudkém zabrzdění autobusu tělo cestujícího pokračuje vpřed, dokud ho nezpomalí například pás nebo opěradlo.</dd>
+<dt>Hybnost</dt><dd>Součin hmotnosti a vektoru rychlosti. Vozík o hmotnosti 2 kg jedoucí 3 m/s doprava má hybnost 6 kg·m/s doprava.</dd>
+<dt>Impulz síly</dt><dd>Vyjadřuje účinek síly za dobu jejího působení. Výsledná síla 4 N působící 2 s ve stejném směru změní hybnost o 8 N·s v tomto směru.</dd>
+<dt>Zákon zachování hybnosti</dt><dd>Celková hybnost soustavy se zachovává, když je výsledný vnější impulz nulový. Dva původně stojící bruslaři se při odtlačení rozjedou s opačnými hybnostmi stejné velikosti.</dd>
+</dl></section>
+</div></section><footer aria-labelledby="zdroje-nadpis">
+<h3 id="zdroje-nadpis">Zdroje</h3>
+<ol>
+<li>MŠMT. <a href="https://edu.gov.cz/dokumenty/rvp-ramcove-vzdelavaci-programy/rvp-g-ramcove-vzdelavaci-programy-pro-gymnazia/">Rámcové vzdělávací programy pro gymnázia</a>.</li>
+<li>Gymnázium Brno, Mozartova. <a href="https://www.gymozart.cz/soubory/2025/svp2025.pdf#page=137">Školní vzdělávací program. Fyzika, 1. ročník</a>, s. 137.</li>
+<li>MŠMT. <a href="https://edu.gov.cz/dokumenty/rvp-ramcove-vzdelavaci-programy/rvp-sov-ramcove-vzdelavaci-programy-stredniho-odborneho-vzdelavani/databaze-rvp-sov-od-1-9-2023/">Databáze rámcových vzdělávacích programů středního odborného vzdělávání</a>.</li>
+</ol>
+</footer>
 </main></div>
 <script id="data" type="application/json">
 [
-["Vektory","Šipka popisuje velikost i směr. Rychlost, zrychlení a síla jsou vektory. Hmotnost a čas jsou skaláry. Zvol si kladné směry os. Při sčítání sečti zvlášť vodorovné a svislé složky. Kolmé složky tvoří odvěsny pravoúhlého trojúhelníku.","|u| = √(uₓ² + uᵧ²)","G: skalární a vektorové veličiny a operace s vektory v úvodu fyziky. SOV: strojní mechanik v ukázkovém ŠVP rozlišuje skalární a vektorové veličiny už v 1. ročníku.","složka na východ|složka na sever|výslednice",[
-["Jdeš 60 m na východ a pak 80 m na sever. Jaká je dráha a velikost posunutí?","Sečti délky obou úseků, takže dráha je 140 m.|Posunutí spojuje přímo start a cíl. Jeho složky jsou 60 m a 80 m.|Z Pythagorovy věty vyjde √(60² + 80²) = 100 m směrem na severovýchod."],
-["Na vozík působí 18 N doprava, 6 N doleva a 5 N nahoru. Urči velikost výslednice.","Zvol doprava a nahoru jako kladné směry.|Vodorovná složka je 18 − 6 = 12 N, svislá je 5 N.|Velikost je √(12² + 5²) = 13 N. Výslednice míří doprava nahoru."]],"Jdeš 30 m na východ, 20 m na západ a 24 m na sever. Jak velké je posunutí v metrech?","Západní úsek odečti od východního.",26,"Složky jsou 10 m a 24 m. √(10² + 24²) = 26 m."],
-["Zrychlení","Zrychlení říká, jak rychle se mění rychlost. Na grafu v(t) čti čas vodorovně a rychlost svisle. Vyber dva body a vyděl svislou změnu vodorovným časovým rozdílem. Přímka značí konstantní zrychlení, vodorovná čára nulové. Když se těleso pohybuje v kladném směru a zpomaluje, má záporné zrychlení.","a = (v₂ − v₁)/(t₂ − t₁)  [m/s²]","G: základ přímočaré kinematiky a práce s grafy. SOV: sociální činnost i strojní mechanik mají zrychlení v 1. ročníku.","čas t [s]|rychlost v [m/s]|6,18,10",[
-["Rychlost vzroste z 6 na 18 m/s za 10 s. Jaké je zrychlení?","Z grafu nebo zadání odečti počáteční a konečnou rychlost.|Změna rychlosti je 18 − 6 = 12 m/s.|Rozděl ji mezi 10 s. Vyjde +1,2 m/s². To znamená přírůstek 1,2 m/s každou sekundu."],
-["Auto sníží rychlost z 72 na 36 km/h za 5 s. Jaké má průměrné zrychlení?","Převeď obě rychlosti dělením 3,6. Dostaneš 20 a 10 m/s.|Změna rychlosti je 10 − 20 = −10 m/s.|Vyděl pěti sekundami. Vyjde −2 m/s². Záporné znaménko ukazuje proti zvolenému směru jízdy."]],"Rychlost klesne ze 17 na 5 m/s mezi 2. a 6. sekundou. Jaké je zrychlení v m/s²?","Použij rozdíl časů, tedy 6 − 2.",-3,"(5 − 17)/(6 − 2) = −3 m/s²."],
-["Rovnoměrné zrychlování a brzdění","Na grafu v(t) výška ukazuje rychlost, sklon ukazuje zrychlení a plocha mezi grafem a časovou osou při jízdě jedním kladným směrem udává dráhu. Když jeden konec leží na nule, plocha je trojúhelník. Když jsou obě rychlosti kladné, je to lichoběžník, který lze rozdělit na obdélník a trojúhelník. Zakřivený graf značí proměnné zrychlení. U grafu přes nulu jsou pro dráhu důležité velikosti ploch na obou stranách osy.","v₁ = v₀ + at   ·   s = (v₀ + v₁)t/2 = v₀t + at²/2","G: běžná součást prvního ročníku. Proměnné zrychlení zde čteme kvalitativně. SOV: strojní mechanik v 1. ročníku rozlišuje zrychlený a zpomalený pohyb a čte grafy.","čas t [s]|rychlost v [m/s]|15,0,10",[
-["Z poznámek: vozidlo se rozjíždí z klidu se zrychlením 4 m/s² po dobu 10 s. Jak daleko dojede?","Rychlost na konci je 0 + 4 × 10 = 40 m/s.|Pod rostoucí přímkou je trojúhelník se základnou 10 s a výškou 40 m/s.|Dráha je 10 × 40 / 2 = 200 m. Jednotky s × m/s dají metry."],
-["Z poznámek: vozidlo brzdí z 15 m/s se zrychlením −1,5 m/s². Za jak dlouho a kde zastaví?","K zastavení musí rychlost klesnout o 15 m/s. Čas je (0 − 15)/(−1,5) = 10 s.|V grafu přímka klesá od 15 m/s k nule. Plocha je trojúhelník.|Dráha je 10 × 15 / 2 = 75 m. Po zastavení model brzdění ukonči."],
-["Z poznámek: rychlost vzroste z 6 na 18 m/s za 10 s. Jakou dráhu těleso urazí?","Rozděl lichoběžník na obdélník do výšky 6 m/s a trojúhelník nad ním.|Obdélník má plochu 6 × 10 = 60 m, trojúhelník (18 − 6) × 10 / 2 = 60 m.|Celkem 120 m. Stejně vyjde průměrná rychlost (6 + 18)/2 = 12 m/s krát 10 s."]],"Cyklista nejdřív jede 3 s rychlostí 8 m/s a pak během 4 s rovnoměrně zpomalí na 2 m/s. Kolik metrů ujede celkem?","Rozděl graf na dva časové úseky. Sečti obdélník a lichoběžník.",44,"První úsek 3 × 8 = 24 m. Druhý úsek 4 × (8 + 2)/2 = 20 m. Dohromady 44 m."],
-["Volný pád","Při volném pádu zanedbáme odpor vzduchu. U zemského povrchu přibližně platí g = 9,81 m/s², tady pro snadnější počítání použijeme 10 m/s². Když zvolíš kladný směr dolů a těleso pustíš z klidu, rychlost roste lineárně. Za dvojnásobný čas urazí čtyřnásobnou dráhu.","v = gt   ·   s = gt²/2  (pád z klidu)","G: běžná aplikace konstantního zrychlení. SOV: elektrotechnika ve variantě A má v RVP pohyby v gravitačním poli. Rozsah úloh určuje ŠVP.","čas t [s]|rychlost dolů [m/s]|0,30,3",[
-["Kamínek padá 1,5 s z klidu. Jakou má rychlost a jak hluboko klesl?","Zvol směr dolů. Rychlost je 10 × 1,5 = 15 m/s.|Průměrná rychlost od puštění je (0 + 15)/2 = 7,5 m/s.|Dráha je 7,5 × 1,5 = 11,25 m."],["Pustíš míček z 20 m. Za jak dlouho dopadne a jakou rychlostí?","Zapiš 20 = 5t² a vyděl pěti.|Vyjde t² = 4 s², tedy t = 2 s.|Rychlost je 10 × 2 = 20 m/s směrem dolů."]],"Kolik metrů urazí těleso puštěné z klidu jen během třetí sekundy pádu?","Odečti celkovou dráhu ve 2 s od celkové dráhy ve 3 s.",25,"5 × 3² − 5 × 2² = 45 − 20 = 25 m."],
-["Složené pohyby","Popiš pohyb ve dvou kolmých směrech zvlášť. Obě složky probíhají současně a mají stejný čas. U člunu se skládá rychlost vůči vodě s rychlostí vody vůči břehu. U vodorovného vrhu je vodorovná složka rychlosti bez odporu vzduchu konstantní a svislá se mění jako při volném pádu.","<span class='vec'>v</span> vůči břehu = <span class='vec'>v</span> vůči vodě + <span class='vec'>v</span> proudu   ·   x = v₀t, y = gt²/2","G: skládání pohybů je v ukázkových ŠVP, vodorovný vrh může přijít u gravitačního pole. SOV: elektrotechnika má skládání pohybů ve variantě A RVP. Rozsah vodorovného vrhu určuje ŠVP.","proud|člun vůči vodě|pohyb vůči břehu",[
-["Člun míří kolmo přes řeku širokou 60 m rychlostí 3 m/s vůči vodě. Proud teče 2 m/s. Kdy a kde člun přistane?","Příčná složka je 3 m/s, takže přeplutí trvá 60/3 = 20 s.|Za stejných 20 s proud unese člun o 2 × 20 = 40 m po proudu.|Místo přistání je tedy 40 m po proudu od bodu přímo naproti startu."],
-["Míček opustí vodorovnou hranu ve výšce 5 m rychlostí 4 m/s. Kam dopadne? Použij g = 10 m/s².","Svisle startuje s nulovou rychlostí. Platí 5 = 5t², tedy t = 1 s.|Vodorovná rychlost je po tuto dobu stálá.|Dopadne 4 × 1 = 4 m od hrany ve vodorovném směru."]],"Řeka je široká 72 m. Člun míří kolmo rychlostí 4 m/s vůči vodě, proud má 1,5 m/s. O kolik metrů ho proud snese?","Čas určuje příčná složka.",27,"Přeplutí trvá 72/4 = 18 s. Posun je 1,5 × 18 = 27 m."],
-["Rovnoměrný pohyb po kružnici","Těleso za stejné doby urazí stejně dlouhé oblouky. Velikost rychlosti je stálá a její směr se průběžně otáčí. Šipka okamžité rychlosti leží na tečně. Perioda T je čas jedné otáčky a frekvence f je počet otáček za sekundu.","f = 1/T   ·   v = 2πr/T   ·   ω = 2π/T","G: v ukázkovém ŠVP samostatná část kinematiky s periodou a frekvencí. SOV: strojní mechanik v 1. ročníku používá periodu, frekvenci i obvodovou rychlost.","kruh|tečna",[
-["Kolotoč má poloměr 4 m a otočí se za 8 s. Jak rychle jede sedačka a kolik otáček udělá za minutu?","Jedna otáčka má délku 2π × 4 = 8π m.|Rychlost je 8π/8 = π m/s, přibližně 3,14 m/s.|Za 60 s stihne 60/8 = 7,5 otáčky."],
-["Kotouč se točí 120 ot/min. Porovnej rychlosti bodů 0,10 m a 0,25 m od středu.","120 ot/min jsou 2 ot/s. Perioda je 0,5 s.|Blíže středu vyjde 2π × 0,10 / 0,5 ≈ 1,26 m/s.|Dál vyjde přibližně 3,14 m/s. Za stejný čas urazí 2,5krát delší oblouk."]],"Kolo se otáčí rychlostí 90 ot/min. Kolik otáček udělá za 12 s?","Převeď ot/min na ot/s.",18,"90/60 = 1,5 ot/s. Za 12 s je to 18 otáček."],
-["Dostředivé zrychlení","Při rovnoměrném pohybu po kružnici se mění směr rychlosti. Zrychlení míří do středu kružnice a je kolmé na tečnou rychlost. Větší rychlost znamená větší změnu směru za sekundu. Výslednou sílu do středu může dodat třeba tření mezi pneumatikami a vozovkou.","aᵈ = v²/r = ω²r   ·   Fᵈ = maᵈ","G: navazuje na pohyb po kružnici a Newtonův druhý zákon. SOV: strojní mechanik probírá v 1. ročníku dostředivou sílu na příkladech z praxe.","kruh|střed",[
-["Auto jede 36 km/h zatáčkou o poloměru 25 m. Jaké je dostředivé zrychlení? Co při dvojnásobné rychlosti?","36 km/h je 10 m/s. Dosaď 10²/25 = 4 m/s².|Při 20 m/s vyjde 20²/25 = 16 m/s².|Dvojnásobná rychlost při stejném poloměru vyžaduje čtyřnásobné zrychlení."],
-["Kulička o hmotnosti 0,20 kg obíhá na šňůře po kružnici o poloměru 0,50 m rychlostí 3 m/s. Jaká je výsledná síla ve směru do středu?","Směr do středu je v daném okamžiku kolmý na směr pohybu.|Zrychlení je 3²/0,50 = 18 m/s².|Výsledná dostředivá síla je 0,20 × 18 = 3,6 N."]],"Cyklista jede rychlostí 6 m/s. Jaký poloměr v metrech odpovídá dostředivému zrychlení 2 m/s²?","Ze vztahu vyjádři r.",18,"r = v²/aᵈ = 36/2 = 18 m."],
-["Newtonovy zákony","První zákon: při nulové výslednici sil těleso zůstává v klidu nebo v rovnoměrném přímočarém pohybu. Druhý: nenulová výslednice určuje směr a velikost zrychlení. Třetí: při vzájemném působení mají síly stejnou velikost, opačné směry a působí na dvě různá tělesa. Při výpočtu nejdřív vyber těleso a zakresli síly působící právě na něj.","Σ<span class='vec'>F</span> = m<span class='vec'>a</span>   ·   <span class='vec'>F</span><sub>A→B</sub> = −<span class='vec'>F</span><sub>B→A</sub>","G: všechny tři zákony jsou výslovně v RVP a ukázkovém ŠVP pro první ročník. SOV: strojní mechanik i sociální činnost mají Newtonovy zákony v 1. ročníku.","síla odporu|tah",[
-["Na vozík 8 kg působí tah 30 N dopředu a odpor 6 N dozadu. Jak zrychlí?","Vyber vozík. Na vodorovné podložce se svislé síly vyrovnají.|Výslednice vodorovných sil je 30 − 6 = 24 N dopředu.|Druhý zákon dává a = 24/8 = 3 m/s² dopředu."],
-["Dva bruslaři o hmotnostech 50 kg a 75 kg se odtlačí. Na lehčího působí 150 N doprava. Jaká jsou zrychlení během odtlačení při zanedbatelném tření?","Na těžšího působí podle třetího zákona 150 N doleva.|Lehčí má zrychlení 150/50 = 3 m/s² doprava.|Těžší má zrychlení 150/75 = 2 m/s² doleva."]],"Vozík 12 kg má zrychlení 0,5 m/s² dopředu. Odpor je 4 N. Kolik newtonů má tah dopředu?","Nejprve urči výslednici sil.",10,"Výslednice je 12 × 0,5 = 6 N. Tah musí překonat i odpor, tedy 6 + 4 = 10 N."],
-["Hybnost","Hybnost spojuje hmotnost a rychlost. Má směr rychlosti. V jedné ose použij znaménko podle směru pohybu. Změnu hybnosti počítej jako konečná minus počáteční. Výsledná síla působící delší dobu může způsobit stejnou změnu hybnosti jako větší síla působící krátce.","<span class='vec'>p</span> = m<span class='vec'>v</span>   ·   Δ<span class='vec'>p</span> = <span class='vec'>F</span> prům Δt   ·   [p] = kg·m/s","G: hybnost a její změna patří do dynamiky. SOV: ukázkový ŠVP elektrotechniky zahrnuje výpočet hybnosti. Hloubku výuky impulzu určuje ŠVP.","p před odrazem|p po odrazu",[
-["Míček 0,20 kg přiletí ke stěně rychlostí 8 m/s a odrazí se rychlostí 6 m/s zpět. Jak se změní hybnost?","Směr k nárazu zvol kladný, po odrazu tedy v = −6 m/s.|Počáteční hybnost je +1,6 kg·m/s, konečná −1,2 kg·m/s.|Rozdíl je −1,2 − 1,6 = −2,8 kg·m/s. Změna míří od stěny."],
-["Vozík 3 kg jede rychlostí 2 m/s. Výsledná síla 9 N působí 0,5 s ve směru jízdy. Urči konečnou rychlost.","Počáteční hybnost je 3 × 2 = 6 kg·m/s.|Přírůstek hybnosti je 9 × 0,5 = 4,5 kg·m/s. Celkem 10,5 kg·m/s.|Vyděl hmotností. Rychlost je 10,5/3 = 3,5 m/s."]],"Míč 0,5 kg zpomalí z 10 na 4 m/s za 0,2 s. Kladný směr míří dopředu. Jaká je průměrná výsledná síla v N?","Sílu urči ze změny hybnosti a doby působení.",-15,"Δp = 0,5 × (4 − 10) = −3 kg·m/s. Průměrná síla je −3/0,2 = −15 N."],
-["Zákon zachování hybnosti","Když je výsledný vnější impulz zanedbatelný, celková hybnost soustavy se zachová. Jednotlivá tělesa si mohou hybnost předávat. U srážky si označ jeden kladný směr a sečti hybnosti se znaménky. Jestliže tělesa po nárazu jedou spolu, mají společnou konečnou rychlost.","Σ<span class='vec'>p</span><sub>před</sub> = Σ<span class='vec'>p</span><sub>po</sub>","G: výslovně v RVP a v ŠVP prvního ročníku. SOV: ukázkový ŠVP elektrotechniky výslovně zahrnuje úlohy na zachování hybnosti.","p prvního|p druhého",[
-["Vozík 2 kg jede doprava 3 m/s a spojí se se stojícím vozíkem 4 kg. Jak pojedou?","Za soustavu vezmi oba vozíky. Vodorovný vnější impulz během nárazu zanedbej.|Před srážkou je hybnost 2 × 3 + 4 × 0 = 6 kg·m/s.|Po spojení je hmotnost 6 kg. Společná rychlost je 6/6 = 1 m/s doprava."],
-["Stojící bruslař o hmotnosti 60 kg hodí tašku 3 kg vodorovně rychlostí 8 m/s vzhledem k ledu. Jak se rozjede?","Před hodem je celková vodorovná hybnost nulová.|Taška získá +24 kg·m/s. Bruslař musí získat −24 kg·m/s.|Jeho rychlost je −24/60 = −0,4 m/s, tedy proti směru hodu."]],"Vozík 3 kg jede doprava 4 m/s a spojí se s vozíkem 2 kg jedoucím doleva 1 m/s. Jaká je konečná rychlost v m/s, pokud je doprava kladný směr?","Hybnost druhého vozíku je záporná.",2,"(3 × 4 + 2 × (−1))/(3 + 2) = 10/5 = 2 m/s."],
-["Třecí síla","Smykové tření působí proti vzájemnému klouzání povrchů. V jednoduchém modelu jeho velikost určuje součinitel smykového tření a kolmá tlaková síla odpovídající velikosti normálové síly N. Na vodorovné podložce bez dalších svislých sil je N = mg. Statické tření se přizpůsobuje až do maxima, například dokud posouvaná krabice ještě stojí.","Fₜ = μₖN   ·   0 ≤ Fₛ ≤ μₛN","G: třecí síla je v RVP, smykové tření a valivý odpor uvádí i ukázkový ŠVP. SOV: strojní mechanik probírá v 1. ročníku třecí sílu a její praktické příklady. Statické tření je zde doplněk.","tření|tah|svisle",[
-["Klouzající krabici 10 kg táhneš vodorovně silou 35 N. Součinitel smykového tření je 0,25. Jak zrychluje? Použij g = 10 m/s².","Podložka tlačí vzhůru silou 10 × 10 = 100 N.|Tření je 0,25 × 100 = 25 N proti klouzání. Výslednice je 35 − 25 = 10 N po směru tahu.|Zrychlení je 10/10 = 1 m/s²."],
-["Krabice 5 kg stojí. μₛ = 0,40 a μₖ = 0,30. Co se stane při tahu 15 N a pak při tahu 25 N? Použij g = 10 m/s².","Normálová síla je 50 N. Maximum statického tření je 0,40 × 50 = 20 N.|Při tahu 15 N krabice stojí a statické tření má 15 N. Tah 25 N překročí maximum a krabice se rozjede.|Při klouzání tření klesne na 0,30 × 50 = 15 N. Výslednice je 10 N a zrychlení 2 m/s²."]],"Klouzající krabice 8 kg má rychlost 6 m/s. Pouze tření ji vodorovně brzdí. μₖ = 0,20 a g = 10 m/s². Za kolik sekund zastaví?","Z Fₜ = μₖmg dopočítej velikost zrychlení.",3,"Tření je 16 N a zrychlení −16/8 = −2 m/s². Zastavení trvá (0 − 6)/(−2) = 3 s."]
+  [
+    "Vektory",
+    "Šipka popisuje velikost i směr. Rychlost, zrychlení a síla jsou vektory. Hmotnost a čas jsou skaláry. Zvol si kladné směry os. Při sčítání sečti zvlášť vodorovné a svislé složky. Kolmé složky tvoří odvěsny pravoúhlého trojúhelníku.",
+    "|u| = √(uₓ² + uᵧ²)",
+    "složka na východ|složka na sever|výslednice",
+    [
+      [
+        "Jdeš 60 m na východ a pak 80 m na sever. Jaká je dráha a velikost posunutí?",
+        "Sečti délky obou úseků, takže dráha je 140 m.|Posunutí spojuje přímo start a cíl. Jeho složky jsou 60 m a 80 m.|Z Pythagorovy věty vyjde √(60² + 80²) = 100 m směrem na severovýchod."
+      ],
+      [
+        "Na vozík působí 18 N doprava, 6 N doleva a 5 N nahoru. Urči velikost výslednice.",
+        "Zvol doprava a nahoru jako kladné směry.|Vodorovná složka je 18 − 6 = 12 N, svislá je 5 N.|Velikost je √(12² + 5²) = 13 N. Výslednice míří doprava nahoru."
+      ]
+    ],
+    "Jdeš 30 m na východ, 20 m na západ a 24 m na sever. Jak velké je posunutí v metrech?",
+    "Západní úsek odečti od východního.",
+    26,
+    "Složky jsou 10 m a 24 m. √(10² + 24²) = 26 m."
+  ],
+  [
+    "Zrychlení",
+    "Zrychlení říká, jak rychle se mění rychlost. Na grafu v(t) čti čas vodorovně a rychlost svisle. Vyber dva body a vyděl svislou změnu vodorovným časovým rozdílem. Přímka značí konstantní zrychlení, vodorovná čára nulové. Když se těleso pohybuje v kladném směru a zpomaluje, má záporné zrychlení.",
+    "a = (v₂ − v₁)/(t₂ − t₁)  [m/s²]",
+    "čas t [s]|rychlost v [m/s]|6,18,10",
+    [
+      [
+        "Rychlost vzroste z 6 na 18 m/s za 10 s. Jaké je zrychlení?",
+        "Z grafu nebo zadání odečti počáteční a konečnou rychlost.|Změna rychlosti je 18 − 6 = 12 m/s.|Rozděl ji mezi 10 s. Vyjde +1,2 m/s². To znamená přírůstek 1,2 m/s každou sekundu."
+      ],
+      [
+        "Auto sníží rychlost z 72 na 36 km/h za 5 s. Jaké má průměrné zrychlení?",
+        "Převeď obě rychlosti dělením 3,6. Dostaneš 20 a 10 m/s.|Změna rychlosti je 10 − 20 = −10 m/s.|Vyděl pěti sekundami. Vyjde −2 m/s². Záporné znaménko ukazuje proti zvolenému směru jízdy."
+      ]
+    ],
+    "Rychlost klesne ze 17 na 5 m/s mezi 2. a 6. sekundou. Jaké je zrychlení v m/s²?",
+    "Použij rozdíl časů, tedy 6 − 2.",
+    -3,
+    "(5 − 17)/(6 − 2) = −3 m/s²."
+  ],
+  [
+    "Rovnoměrné zrychlování a brzdění",
+    "Na grafu v(t) výška ukazuje rychlost, sklon ukazuje zrychlení a plocha mezi grafem a časovou osou při jízdě jedním kladným směrem udává dráhu. Když jeden konec leží na nule, plocha je trojúhelník. Když jsou obě rychlosti kladné, je to lichoběžník, který lze rozdělit na obdélník a trojúhelník. Zakřivený graf značí proměnné zrychlení. U grafu přes nulu jsou pro dráhu důležité velikosti ploch na obou stranách osy.",
+    "v₁ = v₀ + at   ·   s = (v₀ + v₁)t/2 = v₀t + at²/2",
+    "čas t [s]|rychlost v [m/s]|15,0,10",
+    [
+      [
+        "Z poznámek: vozidlo se rozjíždí z klidu se zrychlením 4 m/s² po dobu 10 s. Jak daleko dojede?",
+        "Rychlost na konci je 0 + 4 × 10 = 40 m/s.|Pod rostoucí přímkou je trojúhelník se základnou 10 s a výškou 40 m/s.|Dráha je 10 × 40 / 2 = 200 m. Jednotky s × m/s dají metry."
+      ],
+      [
+        "Z poznámek: vozidlo brzdí z 15 m/s se zrychlením −1,5 m/s². Za jak dlouho a kde zastaví?",
+        "K zastavení musí rychlost klesnout o 15 m/s. Čas je (0 − 15)/(−1,5) = 10 s.|V grafu přímka klesá od 15 m/s k nule. Plocha je trojúhelník.|Dráha je 10 × 15 / 2 = 75 m. Po zastavení model brzdění ukonči."
+      ],
+      [
+        "Z poznámek: rychlost vzroste z 6 na 18 m/s za 10 s. Jakou dráhu těleso urazí?",
+        "Rozděl lichoběžník na obdélník do výšky 6 m/s a trojúhelník nad ním.|Obdélník má plochu 6 × 10 = 60 m, trojúhelník (18 − 6) × 10 / 2 = 60 m.|Celkem 120 m. Stejně vyjde průměrná rychlost (6 + 18)/2 = 12 m/s krát 10 s."
+      ]
+    ],
+    "Cyklista nejdřív jede 3 s rychlostí 8 m/s a pak během 4 s rovnoměrně zpomalí na 2 m/s. Kolik metrů ujede celkem?",
+    "Rozděl graf na dva časové úseky. Sečti obdélník a lichoběžník.",
+    44,
+    "První úsek 3 × 8 = 24 m. Druhý úsek 4 × (8 + 2)/2 = 20 m. Dohromady 44 m."
+  ],
+  [
+    "Volný pád",
+    "Při volném pádu zanedbáme odpor vzduchu. U zemského povrchu přibližně platí g = 9,81 m/s², tady pro snadnější počítání použijeme 10 m/s². Když zvolíš kladný směr dolů a těleso pustíš z klidu, rychlost roste lineárně. Za dvojnásobný čas urazí čtyřnásobnou dráhu.",
+    "v = gt   ·   s = gt²/2  (pád z klidu)",
+    "čas t [s]|rychlost dolů [m/s]|0,30,3",
+    [
+      [
+        "Kamínek padá 1,5 s z klidu. Jakou má rychlost a jak hluboko klesl?",
+        "Zvol směr dolů. Rychlost je 10 × 1,5 = 15 m/s.|Průměrná rychlost od puštění je (0 + 15)/2 = 7,5 m/s.|Dráha je 7,5 × 1,5 = 11,25 m."
+      ],
+      [
+        "Pustíš míček z 20 m. Za jak dlouho dopadne a jakou rychlostí?",
+        "Zapiš 20 = 5t² a vyděl pěti.|Vyjde t² = 4 s², tedy t = 2 s.|Rychlost je 10 × 2 = 20 m/s směrem dolů."
+      ]
+    ],
+    "Kolik metrů urazí těleso puštěné z klidu jen během třetí sekundy pádu?",
+    "Odečti celkovou dráhu ve 2 s od celkové dráhy ve 3 s.",
+    25,
+    "5 × 3² − 5 × 2² = 45 − 20 = 25 m."
+  ],
+  [
+    "Složené pohyby",
+    "Popiš pohyb ve dvou kolmých směrech zvlášť. Obě složky probíhají současně a mají stejný čas. U člunu se skládá rychlost vůči vodě s rychlostí vody vůči břehu. U vodorovného vrhu je vodorovná složka rychlosti bez odporu vzduchu konstantní a svislá se mění jako při volném pádu.",
+    "<span class='vec'>v</span> vůči břehu = <span class='vec'>v</span> vůči vodě + <span class='vec'>v</span> proudu   ·   x = v₀t, y = gt²/2",
+    "proud|člun vůči vodě|pohyb vůči břehu",
+    [
+      [
+        "Člun míří kolmo přes řeku širokou 60 m rychlostí 3 m/s vůči vodě. Proud teče 2 m/s. Kdy a kde člun přistane?",
+        "Příčná složka je 3 m/s, takže přeplutí trvá 60/3 = 20 s.|Za stejných 20 s proud unese člun o 2 × 20 = 40 m po proudu.|Místo přistání je tedy 40 m po proudu od bodu přímo naproti startu."
+      ],
+      [
+        "Míček opustí vodorovnou hranu ve výšce 5 m rychlostí 4 m/s. Kam dopadne? Použij g = 10 m/s².",
+        "Svisle startuje s nulovou rychlostí. Platí 5 = 5t², tedy t = 1 s.|Vodorovná rychlost je po tuto dobu stálá.|Dopadne 4 × 1 = 4 m od hrany ve vodorovném směru."
+      ]
+    ],
+    "Řeka je široká 72 m. Člun míří kolmo rychlostí 4 m/s vůči vodě, proud má 1,5 m/s. O kolik metrů ho proud snese?",
+    "Čas určuje příčná složka.",
+    27,
+    "Přeplutí trvá 72/4 = 18 s. Posun je 1,5 × 18 = 27 m."
+  ],
+  [
+    "Rovnoměrný pohyb po kružnici",
+    "Těleso za stejné doby urazí stejně dlouhé oblouky. Velikost rychlosti je stálá a její směr se průběžně otáčí. Šipka okamžité rychlosti leží na tečně. Perioda T je čas jedné otáčky a frekvence f je počet otáček za sekundu.",
+    "f = 1/T   ·   v = 2πr/T   ·   ω = 2π/T",
+    "kruh|tečna",
+    [
+      [
+        "Kolotoč má poloměr 4 m a otočí se za 8 s. Jak rychle jede sedačka a kolik otáček udělá za minutu?",
+        "Jedna otáčka má délku 2π × 4 = 8π m.|Rychlost je 8π/8 = π m/s, přibližně 3,14 m/s.|Za 60 s stihne 60/8 = 7,5 otáčky."
+      ],
+      [
+        "Kotouč se točí 120 ot/min. Porovnej rychlosti bodů 0,10 m a 0,25 m od středu.",
+        "120 ot/min jsou 2 ot/s. Perioda je 0,5 s.|Blíže středu vyjde 2π × 0,10 / 0,5 ≈ 1,26 m/s.|Dál vyjde přibližně 3,14 m/s. Za stejný čas urazí 2,5krát delší oblouk."
+      ]
+    ],
+    "Kolo se otáčí rychlostí 90 ot/min. Kolik otáček udělá za 12 s?",
+    "Převeď ot/min na ot/s.",
+    18,
+    "90/60 = 1,5 ot/s. Za 12 s je to 18 otáček."
+  ],
+  [
+    "Dostředivé zrychlení",
+    "Při rovnoměrném pohybu po kružnici se mění směr rychlosti. Zrychlení míří do středu kružnice a je kolmé na tečnou rychlost. Větší rychlost znamená větší změnu směru za sekundu. Výslednou sílu do středu může dodat třeba tření mezi pneumatikami a vozovkou.",
+    "aᵈ = v²/r = ω²r   ·   Fᵈ = maᵈ",
+    "kruh|střed",
+    [
+      [
+        "Auto jede 36 km/h zatáčkou o poloměru 25 m. Jaké je dostředivé zrychlení? Co při dvojnásobné rychlosti?",
+        "36 km/h je 10 m/s. Dosaď 10²/25 = 4 m/s².|Při 20 m/s vyjde 20²/25 = 16 m/s².|Dvojnásobná rychlost při stejném poloměru vyžaduje čtyřnásobné zrychlení."
+      ],
+      [
+        "Kulička o hmotnosti 0,20 kg obíhá na šňůře po kružnici o poloměru 0,50 m rychlostí 3 m/s. Jaká je výsledná síla ve směru do středu?",
+        "Směr do středu je v daném okamžiku kolmý na směr pohybu.|Zrychlení je 3²/0,50 = 18 m/s².|Výsledná dostředivá síla je 0,20 × 18 = 3,6 N."
+      ]
+    ],
+    "Cyklista jede rychlostí 6 m/s. Jaký poloměr v metrech odpovídá dostředivému zrychlení 2 m/s²?",
+    "Ze vztahu vyjádři r.",
+    18,
+    "r = v²/aᵈ = 36/2 = 18 m."
+  ],
+  [
+    "Newtonovy zákony",
+    "První zákon: při nulové výslednici sil těleso zůstává v klidu nebo v rovnoměrném přímočarém pohybu. Druhý: nenulová výslednice určuje směr a velikost zrychlení. Třetí: při vzájemném působení mají síly stejnou velikost, opačné směry a působí na dvě různá tělesa. Při výpočtu nejdřív vyber těleso a zakresli síly působící právě na něj.",
+    "Σ<span class='vec'>F</span> = m<span class='vec'>a</span>   ·   <span class='vec'>F</span><sub>A→B</sub> = −<span class='vec'>F</span><sub>B→A</sub>",
+    "síla odporu|tah",
+    [
+      [
+        "Na vozík 8 kg působí tah 30 N dopředu a odpor 6 N dozadu. Jak zrychlí?",
+        "Vyber vozík. Na vodorovné podložce se svislé síly vyrovnají.|Výslednice vodorovných sil je 30 − 6 = 24 N dopředu.|Druhý zákon dává a = 24/8 = 3 m/s² dopředu."
+      ],
+      [
+        "Dva bruslaři o hmotnostech 50 kg a 75 kg se odtlačí. Na lehčího působí 150 N doprava. Jaká jsou zrychlení během odtlačení při zanedbatelném tření?",
+        "Na těžšího působí podle třetího zákona 150 N doleva.|Lehčí má zrychlení 150/50 = 3 m/s² doprava.|Těžší má zrychlení 150/75 = 2 m/s² doleva."
+      ]
+    ],
+    "Vozík 12 kg má zrychlení 0,5 m/s² dopředu. Odpor je 4 N. Kolik newtonů má tah dopředu?",
+    "Nejprve urči výslednici sil.",
+    10,
+    "Výslednice je 12 × 0,5 = 6 N. Tah musí překonat i odpor, tedy 6 + 4 = 10 N."
+  ],
+  [
+    "Hybnost",
+    "Hybnost spojuje hmotnost a rychlost. Má směr rychlosti. V jedné ose použij znaménko podle směru pohybu. Změnu hybnosti počítej jako konečná minus počáteční. Výsledná síla působící delší dobu může způsobit stejnou změnu hybnosti jako větší síla působící krátce.",
+    "<span class='vec'>p</span> = m<span class='vec'>v</span>   ·   Δ<span class='vec'>p</span> = <span class='vec'>F</span> prům Δt   ·   [p] = kg·m/s",
+    "p před odrazem|p po odrazu",
+    [
+      [
+        "Míček 0,20 kg přiletí ke stěně rychlostí 8 m/s a odrazí se rychlostí 6 m/s zpět. Jak se změní hybnost?",
+        "Směr k nárazu zvol kladný, po odrazu tedy v = −6 m/s.|Počáteční hybnost je +1,6 kg·m/s, konečná −1,2 kg·m/s.|Rozdíl je −1,2 − 1,6 = −2,8 kg·m/s. Změna míří od stěny."
+      ],
+      [
+        "Vozík 3 kg jede rychlostí 2 m/s. Výsledná síla 9 N působí 0,5 s ve směru jízdy. Urči konečnou rychlost.",
+        "Počáteční hybnost je 3 × 2 = 6 kg·m/s.|Přírůstek hybnosti je 9 × 0,5 = 4,5 kg·m/s. Celkem 10,5 kg·m/s.|Vyděl hmotností. Rychlost je 10,5/3 = 3,5 m/s."
+      ]
+    ],
+    "Míč 0,5 kg zpomalí z 10 na 4 m/s za 0,2 s. Kladný směr míří dopředu. Jaká je průměrná výsledná síla v N?",
+    "Sílu urči ze změny hybnosti a doby působení.",
+    -15,
+    "Δp = 0,5 × (4 − 10) = −3 kg·m/s. Průměrná síla je −3/0,2 = −15 N."
+  ],
+  [
+    "Zákon zachování hybnosti",
+    "Když je výsledný vnější impulz zanedbatelný, celková hybnost soustavy se zachová. Jednotlivá tělesa si mohou hybnost předávat. U srážky si označ jeden kladný směr a sečti hybnosti se znaménky. Jestliže tělesa po nárazu jedou spolu, mají společnou konečnou rychlost.",
+    "Σ<span class='vec'>p</span><sub>před</sub> = Σ<span class='vec'>p</span><sub>po</sub>",
+    "p prvního|p druhého",
+    [
+      [
+        "Vozík 2 kg jede doprava 3 m/s a spojí se se stojícím vozíkem 4 kg. Jak pojedou?",
+        "Za soustavu vezmi oba vozíky. Vodorovný vnější impulz během nárazu zanedbej.|Před srážkou je hybnost 2 × 3 + 4 × 0 = 6 kg·m/s.|Po spojení je hmotnost 6 kg. Společná rychlost je 6/6 = 1 m/s doprava."
+      ],
+      [
+        "Stojící bruslař o hmotnosti 60 kg hodí tašku 3 kg vodorovně rychlostí 8 m/s vzhledem k ledu. Jak se rozjede?",
+        "Před hodem je celková vodorovná hybnost nulová.|Taška získá +24 kg·m/s. Bruslař musí získat −24 kg·m/s.|Jeho rychlost je −24/60 = −0,4 m/s, tedy proti směru hodu."
+      ]
+    ],
+    "Vozík 3 kg jede doprava 4 m/s a spojí se s vozíkem 2 kg jedoucím doleva 1 m/s. Jaká je konečná rychlost v m/s, pokud je doprava kladný směr?",
+    "Hybnost druhého vozíku je záporná.",
+    2,
+    "(3 × 4 + 2 × (−1))/(3 + 2) = 10/5 = 2 m/s."
+  ],
+  [
+    "Třecí síla",
+    "Smykové tření působí proti vzájemnému klouzání povrchů. V jednoduchém modelu jeho velikost určuje součinitel smykového tření a kolmá tlaková síla odpovídající velikosti normálové síly N. Na vodorovné podložce bez dalších svislých sil je N = mg. Statické tření se přizpůsobuje až do maxima, například dokud posouvaná krabice ještě stojí.",
+    "Fₜ = μₖN   ·   0 ≤ Fₛ ≤ μₛN",
+    "tření|tah|svisle",
+    [
+      [
+        "Klouzající krabici 10 kg táhneš vodorovně silou 35 N. Součinitel smykového tření je 0,25. Jak zrychluje? Použij g = 10 m/s².",
+        "Podložka tlačí vzhůru silou 10 × 10 = 100 N.|Tření je 0,25 × 100 = 25 N proti klouzání. Výslednice je 35 − 25 = 10 N po směru tahu.|Zrychlení je 10/10 = 1 m/s²."
+      ],
+      [
+        "Krabice 5 kg stojí. μₛ = 0,40 a μₖ = 0,30. Co se stane při tahu 15 N a pak při tahu 25 N? Použij g = 10 m/s².",
+        "Normálová síla je 50 N. Maximum statického tření je 0,40 × 50 = 20 N.|Při tahu 15 N krabice stojí a statické tření má 15 N. Tah 25 N překročí maximum a krabice se rozjede.|Při klouzání tření klesne na 0,30 × 50 = 15 N. Výslednice je 10 N a zrychlení 2 m/s²."
+      ]
+    ],
+    "Klouzající krabice 8 kg má rychlost 6 m/s. Pouze tření ji vodorovně brzdí. μₖ = 0,20 a g = 10 m/s². Za kolik sekund zastaví?",
+    "Z Fₜ = μₖmg dopočítej velikost zrychlení.",
+    3,
+    "Tření je 16 N a zrychlení −16/8 = −2 m/s². Zastavení trvá (0 − 6)/(−2) = 3 s."
+  ]
 ]
-
-
 </script>
 <script>
 "use strict";
@@ -105,7 +339,7 @@ function graphControls(){
   ["v₀ (m/s)",0,30,15],["v₁ (m/s)",0,30,0],["t (s)",1,20,10]
  ].map(([label,min,max,value])=>'<label>'+label+' · <output>'+value+'</output><input type="range" min="'+min+'" max="'+max+'" value="'+value+'"></label>').join("")+'</div><p class="screen-only" id="readout" aria-live="polite"></p>';
 }
-data.forEach(([title,explanation,formula,scope,diagram,examples,challenge,hint,answer,solution],index)=>{
+data.forEach(([title,explanation,formula,diagram,examples,challenge,hint,answer,solution],index)=>{
  const n=index+1;
  toc.insertAdjacentHTML("beforeend",'<li><a href="#lekce-'+n+'">'+n+'. '+title+'</a></li>');
  const article=document.createElement("article");
@@ -117,8 +351,6 @@ data.forEach(([title,explanation,formula,scope,diagram,examples,challenge,hint,a
  <h2 tabindex="-1">${title}</h2><p>${explanation}</p><p class="formula">${formula}</p>
  <figure><canvas width="840" height="320" role="img" aria-label="${captions[index]}"></canvas><figcaption>${captions[index]}</figcaption></figure>
  ${index===2?graphControls()+'<p class="print-only">V tištěném grafu vozidlo zpomalí z 15 m/s na nulu za 10 s. Sklon odpovídá −1,5 m/s². Zelená plocha má 75 m.</p>':""}
- <p class="scope"><strong>Zařazení ve škole.</strong> ${scope}</p>
- <p class="print-only sources-print">Srovnání vychází z RVP G (MŠMT), ŠVP Gymnázia Brno, Mozartova (fyzika 1. ročníku), ukázkového ŠVP G4 z portálu ČŠI a databáze RVP SOV (MŠMT).</p>
  </section>
  <section class="page">
  <p class="eyebrow print-only">Lekce ${n} · ${title}</p>
@@ -156,7 +388,7 @@ function illustration(canvas,index,settings){
  const label=(value,x,y,color=ink)=>{ctx.fillStyle=color;ctx.font="600 23px system-ui";ctx.fillText(value,x,y);};
  const dot=(x,y)=>{ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill();};
  const shape=(points,color)=>{ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();};
- const [xLabel,yLabel,values]=data[index][4].split("|");
+ const [xLabel,yLabel,values]=data[index][3].split("|");
  if(values && values.includes(",")){
   const [v0,v1,t]=settings||values.split(",").map(Number);
   const top=Math.max(v0,v1,5), x=115, X=650, y=250;
@@ -218,6 +450,7 @@ function updateGraph(){
 sliders.forEach(slider=>slider.addEventListener("input",updateGraph));
 updateGraph();
 function selectChapter(){
+ if(["#slovnik","#veliciny","#pohyb","#sily"].includes(location.hash) && chapters.some(chapter=>chapter.hidden)) return;
  const requested=Number(location.hash.replace("#lekce-",""));
  const current=Number.isInteger(requested)&&requested>=1&&requested<=data.length?requested:3;
  chapters.forEach((chapter,i)=>chapter.hidden=i!==current-1);
@@ -245,6 +478,8 @@ window.addEventListener("afterprint",()=>{
 document.querySelector("#print").addEventListener("click",()=>window.print());
 </script>
 </body></html>
+
+
 
 
 
