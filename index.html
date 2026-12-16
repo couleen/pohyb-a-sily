@@ -60,7 +60,7 @@ figure{margin:1rem 0;background:white;border:1px solid var(--line);border-radius
 <dt>Graf rychlosti v čase</dt><dd>Vodorovná osa ukazuje čas, svislá rychlost. Sklon přímky je zrychlení. Při pohybu v kladném směru plocha pod grafem udává dráhu. Když graf přejde pod osu, pro dráhu se sčítají velikosti ploch na obou stranách osy.</dd>
 <dt>Volný pád a tíhové zrychlení</dt><dd>Volný pád je pohyb působením tíhového pole bez odporu vzduchu. U zemského povrchu míří tíhové zrychlení dolů a má velikost přibližně 9,81 m/s².</dd>
 <dt>Perioda a frekvence</dt><dd>Perioda je doba jednoho opakování, frekvence počet opakování za sekundu. Kolo s periodou 0,5 s udělá dvě otáčky za sekundu, má tedy frekvenci 2 Hz.</dd>
-<dt>Dostředivé zrychlení</dt><dd>Složka zrychlení mířící do středu kružnice. Mění směr rychlosti. Při rovnoměrném pohybu po kružnici platí a<sub>d</sub> = v²/r.</dd>
+<dt>Obvodová rychlost</dt><dd>Rychlost bodu při pohybu po kružnici. Míří po tečně. Její velikost v = 2πr/T udává, kolik metrů bod urazí za sekundu. Při poloměru 0,50 m a jedné otáčce za sekundu je v = 2π × 0,50 × 1 ≈ 3,14 m/s. Úhlová rychlost ω udává, o kolik radiánů se bod otočí za sekundu. Platí také v = ωr.</dd><dt>Dostředivé zrychlení</dt><dd>Složka zrychlení mířící do středu kružnice. Mění směr rychlosti. Při rovnoměrném pohybu po kružnici platí a<sub>d</sub> = v²/r.</dd>
 </dl></section>
 <section id="sily">
 <h3>Síly a hybnost</h3>
@@ -193,8 +193,8 @@ figure{margin:1rem 0;background:white;border:1px solid var(--line);border-radius
   ],
   [
     "Rovnoměrný pohyb po kružnici",
-    "Těleso za stejné doby urazí stejně dlouhé oblouky. Velikost rychlosti je stálá a její směr se průběžně otáčí. Šipka okamžité rychlosti leží na tečně. Perioda T je čas jedné otáčky a frekvence f je počet otáček za sekundu.",
-    "f = 1/T   ·   v = 2πr/T   ·   ω = 2π/T",
+    "Těleso za stejné doby urazí stejně dlouhé oblouky. Velikost rychlosti je stálá a její směr se průběžně otáčí. Obvodová rychlost je rychlost bodu pohybujícího se po kružnici. Je to vektorová veličina a její směr v každém bodě míří po tečně ke kružnici. Ve vzorcích v označuje velikost této rychlosti v metrech za sekundu (m/s). Za jednu otáčku bod urazí obvod 2πr. Když ho vydělíš periodou T (dobou jedné otáčky v sekundách), dostaneš v = 2πr/T. Pokud znáš frekvenci f v otáčkách za sekundu, obvod jí vynásob. Dvakrát dál od středu se při stejných otáčkách bod pohybuje dvakrát rychleji.",
+    "v = 2πr/T = 2πrf = ωr   ·   f = 1/T   ·   ω = 2π/T",
     "kruh|tečna",
     [
       [
@@ -203,7 +203,7 @@ figure{margin:1rem 0;background:white;border:1px solid var(--line);border-radius
       ],
       [
         "Kotouč se točí 120 ot/min. Porovnej rychlosti bodů 0,10 m a 0,25 m od středu.",
-        "120 ot/min jsou 2 ot/s. Perioda je 0,5 s.|Blíže středu vyjde 2π × 0,10 / 0,5 ≈ 1,26 m/s.|Dál vyjde přibližně 3,14 m/s. Za stejný čas urazí 2,5krát delší oblouk."
+        "Převeď otáčky na sekundy: 120/60 = 2 ot/s, tedy f = 2 Hz a T = 0,5 s.|Blíže středu vyjde 2π × 0,10 / 0,5 ≈ 1,26 m/s.|Dál vyjde přibližně 3,14 m/s. Za stejný čas urazí 2,5krát delší oblouk."
       ]
     ],
     "Kolo se otáčí rychlostí 90 ot/min. Kolik otáček udělá za 12 s?",
@@ -327,7 +327,7 @@ const captions = [
  "Zelená plocha udává dráhu. Když obě rychlosti přesahují nulu, rozděl ji na obdélník a trojúhelník.",
  "Při pádu z klidu roste rychlost dolů o stejnou hodnotu každou sekundu.",
  "Proud nese člun po řece, vlastní pohon ho posouvá ke druhému břehu. Obě složky se sečtou.",
- "Šipka v ukazuje okamžitý směr pohybu po tečně.",
+ "Šipka v ukazuje směr obvodové rychlosti po tečně, r označuje poloměr.",
  "Rychlost v míří po tečně a dostředivé zrychlení aᵈ ve stejném bodě míří ke středu.",
  "Výslednici určíš ze sil působících na jeden vozík. Diagram ukazuje vodorovné síly.",
  "Po odrazu šipka hybnosti změní směr. Šipky ukazují dva různé okamžiky.",
@@ -443,7 +443,7 @@ const inlineTerms = [
  [["grafu v(t)","Graf rychlosti v čase"],["zrychlení","Zrychlení"],["dráhu","Trajektorie, dráha a posunutí"]],
  [["volném pádu","Volný pád a tíhové zrychlení"],["g = 9,81 m/s²","Volný pád a tíhové zrychlení"]],
  [["rychlost vůči vodě","Vztažná soustava"],["volném pádu","Volný pád a tíhové zrychlení"]],
- [["Perioda","Perioda a frekvence"],["rychlosti","Rychlost a velikost rychlosti"]],
+ [["Obvodová rychlost","Obvodová rychlost"],["vektorová veličina","Vektorová veličina"],["periodou T","Perioda a frekvence"]],
  [["Zrychlení míří do středu kružnice","Dostředivé zrychlení"],["tření","Třecí síla"]],
  [["výslednici sil","Výslednice"],["zrychlení","Zrychlení"],["síly","Síla"]],
  [["Hybnost","Hybnost"],["Výsledná síla působící delší dobu","Impulz síly"]],
@@ -659,6 +659,7 @@ window.addEventListener("afterprint",()=>{
 document.querySelector("#print").addEventListener("click",()=>window.print());
 </script>
 </body></html>
+
 
 
 
