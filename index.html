@@ -14,8 +14,8 @@ nav{align-self:start;position:sticky;top:1rem;max-height:calc(100vh - 2rem);over
 .app{min-width:0}.guide{margin:0 0 1.7rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.65rem;background:white}.guide p{margin:.55em 0 0}.lesson{scroll-margin:1rem}.lesson[hidden]{display:none}
 figure{margin:1rem 0;background:white;border:1px solid var(--line);border-radius:.8rem;padding:.8rem}canvas{width:100%;height:auto;display:block}figcaption{font-size:.92rem;color:var(--muted);padding:.45rem .25rem 0}.formula{font-size:1.16rem;font-weight:700;background:var(--wash);border-left:4px solid var(--green);padding:.6rem .8rem}.vec{display:inline-block;position:relative;padding-top:.27em;line-height:1}.vec::before{content:"→";position:absolute;left:50%;top:-.28em;transform:translateX(-50%);font-size:.77em;font-weight:600;line-height:1}.scope{font-size:.92rem;color:var(--muted)}.scope strong{color:var(--ink)}.examples{display:grid;gap:.65rem}.example,.practice{border:1px solid var(--line);border-radius:.6rem;background:white;padding:.8rem 1rem}.example ol{padding-left:1.35rem;margin:.5rem 0}.practice{margin-top:1rem;background:#fff8e9}.practice form{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.7rem 0}.practice input{max-width:12rem;border-radius:.35rem;border:1px solid #667e75;padding:.45rem}.feedback{font-weight:750}.feedback:empty{display:none}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.sliders label{font-size:.91rem}.sliders input{width:100%;display:block;accent-color:var(--green)}.chapter-nav{display:flex;justify-content:space-between;margin-top:1.4rem;gap:.6rem}footer{margin-top:2rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;font-size:.92rem}.print-only{display:none}
 @media(max-width:780px){.hero{padding:2rem 1.2rem}.shell{display:block}nav{position:static;max-height:none;margin-bottom:1.3rem}nav ol{display:grid;grid-template-columns:repeat(2,1fr);margin:.35rem 0}nav a{font-size:.91rem}.sliders{grid-template-columns:1fr}}
-.glossary{margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--line);scroll-margin-top:1rem}.glossary-links{display:flex;flex-wrap:wrap;gap:.45rem}.glossary-links a,.glossary-nav{padding:.35rem .65rem;background:var(--wash);border-radius:.35rem;font-weight:650}.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1rem}.glossary-grid section{background:white;border:1px solid var(--line);border-radius:.65rem;padding:1rem;scroll-margin-top:1rem}.glossary dt{font-weight:750;margin-top:.85rem}.glossary dd{margin:.18rem 0 .65rem}.glossary dt,.glossary dd{break-inside:avoid}.glossary-nav{display:inline-block}@page{size:A4;margin:16mm}
-@media print{body{background:white;color:#101a1d;font-size:11pt}.hero,.guide,nav,footer,.chapter-nav,.screen-only,.sliders,.practice form{display:none!important}.shell{display:block;padding:0;max-width:none}.lesson[hidden],.lesson{display:block!important}.print-only{display:block}.page{break-after:page}.lesson:last-child .page:last-child{break-after:auto}.page h2{font-size:28pt}.page h3{margin-top:1rem}.page figure{max-width:160mm}.example,.practice,figure{break-inside:avoid}.example summary{list-style:none}.example summary::-webkit-details-marker{display:none}.formula,.practice{-webkit-print-color-adjust:exact;print-color-adjust:exact}.practice details{display:none}.glossary{break-before:page;border:0;margin:0;padding:0}.glossary-grid{display:block}.glossary-grid section{border:0;padding:0}.glossary-links{display:none}footer{display:block!important;break-inside:avoid}}
+.glossary{margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--line);scroll-margin-top:1rem}.glossary-links{display:flex;flex-wrap:wrap;gap:.45rem}.glossary-links a,.glossary-nav{padding:.35rem .65rem;background:var(--wash);border-radius:.35rem;font-weight:650}.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1rem}.glossary-grid section{background:white;border:1px solid var(--line);border-radius:.65rem;padding:1rem;scroll-margin-top:1rem}.glossary dt{font-weight:750;margin-top:.85rem}.glossary dd{margin:.18rem 0 .65rem}.glossary dt,.glossary dd{break-inside:avoid}.glossary-nav{display:inline-block}.term-trigger{display:inline;cursor:pointer;background:transparent;color:var(--green);border:0;border-bottom:1px dotted currentColor;border-radius:.2rem;padding:.1em .12em;font:inherit;font-weight:650;text-align:left;touch-action:manipulation}.term-trigger:hover,.term-trigger[aria-expanded=true]{background:var(--wash);color:var(--green)}.term-trigger:focus-visible{outline:2px solid var(--green);outline-offset:2px}.term-note{border-left:3px solid var(--green);background:var(--wash);border-radius:0 .45rem .45rem 0;padding:.65rem .85rem;margin:.5rem 0 1rem}.term-note p{margin:0}.term-note a{display:inline-block;margin-top:.3rem}.term-note strong{display:block}@page{size:A4;margin:16mm}
+@media print{body{background:white;color:#101a1d;font-size:11pt}.hero,.guide,nav,footer,.chapter-nav,.screen-only,.sliders,.practice form{display:none!important}.shell{display:block;padding:0;max-width:none}.lesson[hidden],.lesson{display:block!important}.print-only{display:block}.page{break-after:page}.lesson:last-child .page:last-child{break-after:auto}.page h2{font-size:28pt}.page h3{margin-top:1rem}.page figure{max-width:160mm}.example,.practice,figure{break-inside:avoid}.example summary{list-style:none}.example summary::-webkit-details-marker{display:none}.formula,.practice{-webkit-print-color-adjust:exact;print-color-adjust:exact}.practice details{display:none}.glossary{break-before:page;border:0;margin:0;padding:0}.glossary-grid{display:block}.glossary-grid section{border:0;padding:0}.glossary-links,.term-note{display:none!important}.term-trigger{border:0;padding:0;color:inherit;font-weight:inherit}footer{display:block!important;break-inside:avoid}}
 </style>
 <body>
 <header class="hero">
@@ -89,7 +89,7 @@ figure{margin:1rem 0;background:white;border:1px solid var(--line);border-radius
 [
   [
     "Vektory",
-    "Šipka popisuje velikost i směr. Rychlost, zrychlení a síla jsou vektory. Hmotnost a čas jsou skaláry. Zvol si kladné směry os. Při sčítání sečti zvlášť vodorovné a svislé složky. Kolmé složky tvoří odvěsny pravoúhlého trojúhelníku.",
+    "Šipka popisuje velikost i směr. Rychlost, zrychlení a síla jsou vektorové veličiny. Hmotnost a čas jsou skalární veličiny. Zvol si kladné směry os. Při sčítání sečti zvlášť vodorovné a svislé složky. Kolmé složky tvoří odvěsny pravoúhlého trojúhelníku.",
     "|u| = √(uₓ² + uᵧ²)",
     "složka na východ|složka na sever|výslednice",
     [
@@ -293,7 +293,7 @@ figure{margin:1rem 0;background:white;border:1px solid var(--line);border-radius
   ],
   [
     "Třecí síla",
-    "Smykové tření působí proti vzájemnému klouzání povrchů. V jednoduchém modelu jeho velikost určuje součinitel smykového tření a kolmá tlaková síla odpovídající velikosti normálové síly N. Na vodorovné podložce bez dalších svislých sil je N = mg. Statické tření se přizpůsobuje až do maxima, například dokud posouvaná krabice ještě stojí.",
+    "Smykové tření působí proti vzájemnému klouzání povrchů. V jednoduchém modelu jeho velikost určuje součinitel smykového tření a kolmá tlaková síla odpovídající velikosti normálové síly N. Na vodorovné podložce bez dalších svislých sil je N = mg. Tíha je síla, kterou těleso tlačí na podložku nebo táhne za závěs. Statické tření se přizpůsobuje až do maxima, například dokud posouvaná krabice ještě stojí.",
     "Fₜ = μₖN   ·   0 ≤ Fₛ ≤ μₛN",
     "tření|tah|svisle",
     [
@@ -348,7 +348,7 @@ data.forEach(([title,explanation,formula,diagram,examples,challenge,hint,answer,
  article.innerHTML=`
  <section class="page">
  <p class="eyebrow">Lekce ${n} / ${data.length}</p>
- <h2 tabindex="-1">${title}</h2><p>${explanation}</p><p class="formula">${formula}</p>
+ <h2 tabindex="-1">${title}</h2><p class="explanation">${explanation}</p><p class="formula">${formula}</p>
  <figure><canvas width="840" height="320" role="img" aria-label="${captions[index]}"></canvas><figcaption>${captions[index]}</figcaption></figure>
  ${index===2?graphControls()+'<p class="print-only">V tištěném grafu vozidlo zpomalí z 15 m/s na nulu za 10 s. Sklon odpovídá −1,5 m/s². Zelená plocha má 75 m.</p>':""}
  </section>
@@ -437,6 +437,73 @@ function illustration(canvas,index,settings){
 }
 const chapters=[...document.querySelectorAll(".lesson")];
 chapters.forEach((article,i)=>illustration(article.querySelector("canvas"),i));
+const inlineTerms = [
+ [["vektorové veličiny","Vektorová veličina"],["skalární veličiny","Skalární veličina"],["složky","Složky vektoru"]],
+ [["Zrychlení","Zrychlení"],["grafu v(t)","Graf rychlosti v čase"]],
+ [["grafu v(t)","Graf rychlosti v čase"],["zrychlení","Zrychlení"],["dráhu","Trajektorie, dráha a posunutí"]],
+ [["volném pádu","Volný pád a tíhové zrychlení"],["g = 9,81 m/s²","Volný pád a tíhové zrychlení"]],
+ [["rychlost vůči vodě","Vztažná soustava"],["volném pádu","Volný pád a tíhové zrychlení"]],
+ [["Perioda","Perioda a frekvence"],["rychlosti","Rychlost a velikost rychlosti"]],
+ [["Zrychlení míří do středu kružnice","Dostředivé zrychlení"],["tření","Třecí síla"]],
+ [["výslednici sil","Výslednice"],["zrychlení","Zrychlení"],["síly","Síla"]],
+ [["Hybnost","Hybnost"],["Výsledná síla působící delší dobu","Impulz síly"]],
+ [["vnější impulz","Impulz síly"],["celková hybnost soustavy se zachová","Zákon zachování hybnosti"]],
+ [["Smykové tření","Třecí síla"],["normálové síly","Normálová síla"],["Tíha","Tíha"]]
+];
+const glossaryEntries = new Map(
+ [...document.querySelectorAll("#slovnik dt")].map((term,index)=>{
+  term.id="pojem-"+(index+1);
+  return [term.textContent,{id:term.id,definition:term.nextElementSibling.textContent}];
+ })
+);
+chapters.forEach((chapter,index)=>{
+ const paragraph=chapter.querySelector(".explanation");
+ const text=paragraph.textContent;
+ const terms=inlineTerms[index].map(([phrase,name])=>({phrase,name,start:text.indexOf(phrase)}))
+  .filter(term=>term.start>=0 && glossaryEntries.has(term.name))
+  .sort((a,b)=>a.start-b.start);
+ const note=document.createElement("aside");
+ note.className="term-note";
+ note.id=chapter.id+"-pojem";
+ note.hidden=true;
+ paragraph.after(note);
+ paragraph.textContent="";
+ let offset=0;
+ let active=null;
+ for(const {phrase,name,start} of terms){
+  if(start<offset)continue;
+  paragraph.append(text.slice(offset,start));
+  const trigger=document.createElement("button");
+  trigger.type="button";
+  trigger.className="term-trigger";
+  trigger.textContent=phrase;
+  trigger.setAttribute("aria-label",phrase+" – vysvětlit pojem");
+  trigger.setAttribute("aria-expanded","false");
+  trigger.setAttribute("aria-controls",note.id);
+  trigger.addEventListener("click",()=>{
+   const wasActive=active===trigger;
+   if(active)active.setAttribute("aria-expanded","false");
+   active=wasActive?null:trigger;
+   note.hidden=!active;
+   if(!active)return;
+   const entry=glossaryEntries.get(name);
+   const title=document.createElement("strong");
+   title.textContent=name;
+   const body=document.createElement("p");
+   body.textContent=entry.definition;
+   const link=document.createElement("a");
+   link.href="#"+entry.id;
+   link.textContent="Najít ve slovníku";
+   note.replaceChildren(title,body,link);
+   note.setAttribute("aria-live","polite");
+   active.setAttribute("aria-expanded","true");
+   note.scrollIntoView({block:"nearest"});
+  });
+  paragraph.append(trigger);
+  offset=start+phrase.length;
+ }
+ paragraph.append(text.slice(offset));
+});
 const simulator=chapters[2];
 const sliders=[...simulator.querySelectorAll('input[type="range"]')];
 function updateGraph(){
@@ -450,7 +517,7 @@ function updateGraph(){
 sliders.forEach(slider=>slider.addEventListener("input",updateGraph));
 updateGraph();
 function selectChapter(){
- if(["#slovnik","#veliciny","#pohyb","#sily"].includes(location.hash) && chapters.some(chapter=>chapter.hidden)) return;
+ if((["#slovnik","#veliciny","#pohyb","#sily"].includes(location.hash) || /^#pojem-\d+$/.test(location.hash)) && chapters.some(chapter=>chapter.hidden)) return;
  const requested=Number(location.hash.replace("#lekce-",""));
  const current=Number.isInteger(requested)&&requested>=1&&requested<=data.length?requested:3;
  chapters.forEach((chapter,i)=>chapter.hidden=i!==current-1);
@@ -478,6 +545,7 @@ window.addEventListener("afterprint",()=>{
 document.querySelector("#print").addEventListener("click",()=>window.print());
 </script>
 </body></html>
+
 
 
 
