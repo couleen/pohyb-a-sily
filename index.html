@@ -339,6 +339,22 @@ function graphControls(){
   ["v₀ (m/s)",0,30,15],["v₁ (m/s)",0,30,0],["t (s)",1,20,10]
  ].map(([label,min,max,value])=>'<label>'+label+' · <output>'+value+'</output><input type="range" min="'+min+'" max="'+max+'" value="'+value+'"></label>').join("")+'</div><p class="screen-only" id="readout" aria-live="polite"></p>';
 }
+const circlePractice = [
+ ["Kolotoč se otočí jednou za 4 s. Jaká je jeho úhlová rychlost v rad/s? Zaokrouhli na dvě desetinná místa.", "Jedna otáčka má 2π rad. Vyděl ji periodou.", 1.57, "ω = 2π/4 = π/2 ≈ 1,57 rad/s."],
+ ["Kolo s poloměrem 0,40 m se otáčí rychlostí 90 ot/min. Jaká je obvodová rychlost bodu na okraji v m/s? Zaokrouhli na dvě desetinná místa.", "Převeď otáčky za minutu na otáčky za sekundu. Pak použij v = 2πrf.", 3.77, "f = 90/60 = 1,5 Hz. Dosadíš v = 2π × 0,40 × 1,5 ≈ 3,77 m/s."],
+ ["Dva body na pevném kotouči jsou 0,15 m a 0,45 m od osy. Bližší bod má obvodovou rychlost 1,2 m/s. Jakou obvodovou rychlost v m/s má vzdálenější bod?", "Oba body mají stejnou úhlovou rychlost. Porovnej jejich poloměry.", 3.6, "Vzdálenější bod je 0,45/0,15 = 3krát dál od osy. Má tedy obvodovou rychlost 3 × 1,2 = 3,6 m/s."],
+ ["Bod na okraji kotouče má obvodovou rychlost 2 m/s a kotouč má úhlovou rychlost 5 rad/s. Jaký je průměr kotouče v metrech?", "Ze vztahu v = ωr vyjádři poloměr. Průměr jsou dva poloměry.", 0.8, "Poloměr r = v/ω = 2/5 = 0,4 m. Průměr d = 2r = 0,8 m."]
+];
+function bindAnswer(form,feedback,answer){
+ form.addEventListener("submit",event=>{
+  event.preventDefault();
+  const raw=form.elements.answer.value.trim().replace(/−/g,"-").replace(",",".");
+  const valid=/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw);
+  feedback.textContent=!valid?"Zadej číslo bez jednotky.":Math.abs(Number(raw)-answer)<0.00001
+   ?"Správně. Dokážeš vysvětlit, odkud se výsledek vzal?"
+   :"Zatím to nevychází. Zkus nápovědu a zkontroluj jednotky nebo znaménko.";
+ });
+}
 data.forEach(([title,explanation,formula,diagram,examples,challenge,hint,answer,solution],index)=>{
  const n=index+1;
  toc.insertAdjacentHTML("beforeend",'<li><a href="#lekce-'+n+'">'+n+'. '+title+'</a></li>');
@@ -363,12 +379,7 @@ data.forEach(([title,explanation,formula,diagram,examples,challenge,hint,answer,
  <details><summary>Ukázat postup</summary><p>${solution}</p></details>
  <p class="print-only"><strong>Kontrola po vyřešení.</strong> ${solution}</p></section></section>`;
  lessons.append(article);
- article.querySelector("form").addEventListener("submit",event=>{
-  event.preventDefault();
-  const raw=event.currentTarget.elements.answer.value.trim().replace(/−/g,"-").replace(",",".");
-  const valid=/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw);
-  article.querySelector(".feedback").textContent= !valid?"Zadej číslo bez jednotky.":Math.abs(Number(raw)-answer)<0.00001?"Správně. Dokážeš vysvětlit, odkud se výsledek vzal?":"Zatím to nevychází. Zkus nápovědu a zkontroluj jednotky nebo znaménko.";
- });
+ bindAnswer(article.querySelector("form"),article.querySelector(".feedback"),answer);
 });
 const green="#145b4c", orange="#a24124", ink="#172b32";
 function illustration(canvas,index,settings){
@@ -505,6 +516,21 @@ chapters.forEach((chapter,index)=>{
  }
  paragraph.append(text.slice(offset));
 });
+const extraPractice=document.createElement("section");
+extraPractice.className="page";
+extraPractice.id="procvicovani-kruznice";
+extraPractice.innerHTML=`<h3>Další procvičování · pohyb po kružnici</h3>
+ ${circlePractice.map(([challenge,hint,,solution],i)=>`<section class="practice">
+ <h4>Úloha ${i+1}</h4><p>${challenge}</p>
+ <details><summary>Nápověda</summary><p>${hint}</p></details>
+ <form><label for="circle-answer-${i}">Číselný výsledek</label><input id="circle-answer-${i}" name="answer" required autocomplete="off" placeholder="např. 1,2"><button>Ověřit</button></form>
+ <p class="feedback" aria-live="polite"></p>
+ <details><summary>Ukázat postup</summary><p>${solution}</p></details>
+ <p class="print-only"><strong>Kontrola po vyřešení.</strong> ${solution}</p></section>`).join("")}`;
+chapters[5].append(extraPractice);
+extraPractice.querySelectorAll(".practice").forEach((section,i)=>{
+ bindAnswer(section.querySelector("form"),section.querySelector(".feedback"),circlePractice[i][2]);
+});
 const quizSets = [
  {
   title:"Test 1 · Brzdění až do zastavení",
@@ -576,16 +602,189 @@ const quizSets = [
   correct:[2,0,1]
  }
 ];
+const chapterQuizzes = {
+ 1: [
+  ["Která veličina potřebuje k úplnému popisu také směr?",1,[
+   ["Čas","U času stačí hodnota a jednotka, například 5 s."],
+   ["Síla","Síla 10 N vlevo a síla 10 N vpravo mají stejnou velikost, ale jiný směr."],
+   ["Dráha","Dráha je délka trajektorie. Směr patří k posunutí."]
+  ]],
+  ["Jdeš 6 m na východ a 8 m na sever. Jak velké je posunutí?",2,[
+   ["14 m","Sečetla jsi délky úseků, tedy celkovou dráhu. Posunutí je přímá spojnice startu a cíle."],
+   ["2 m","Odečítání velikostí by patřilo ke dvěma opačným směrům. Tyhle dva úseky jsou kolmé."],
+   ["10 m","Odvěsny 6 a 8 m dávají přes Pythagorovu větu přeponu 10 m."]
+  ]],
+  ["Síly 9 N doprava a 14 N doleva působí na jeden vozík. Jaká je výslednice?",0,[
+   ["5 N doleva","Síly působí opačně. Rozdíl 14 − 9 = 5 N míří ve směru větší síly."],
+   ["5 N doprava","Velikost je správně. Výslednice míří tam, kam působí větší síla."],
+   ["23 N doleva","Velikosti bys sečetla při stejném směru sil. Tady se částečně vyruší."]
+  ]]
+ ],
+ 2: [
+  ["Rychlost roste z 3 na 15 m/s mezi 2. a 6. sekundou. Jaké je průměrné zrychlení?",1,[
+   ["2 m/s²","Dělíš časem od nuly. Změna nastala za 6 − 2 = 4 s."],
+   ["3 m/s²","Změna rychlosti je 15 − 3 = 12 m/s. Vyděl ji čtyřmi sekundami."],
+   ["3,75 m/s²","Použila jsi konečnou rychlost. Nejprve od ní odečti počátečních 3 m/s."]
+  ]],
+  ["Co znamená vodorovná čára ve výšce 8 m/s v grafu v(t)?",0,[
+   ["Rychlost je stálá a zrychlení nulové","Výška grafu je rychlost 8 m/s, sklon je nula."],
+   ["Zrychlení je 8 m/s²","Výška čáry je rychlost. Zrychlení odpovídá sklonu."],
+   ["Těleso stojí","Těleso by stálo na čáře ve výšce 0 m/s."]
+  ]],
+  ["Rychlost klesne z 12 na 6 m/s za 3 s. Jaké je průměrné zrychlení?",2,[
+   ["+2 m/s²","Velikost je správně. Počítej konečná minus počáteční, tedy 6 − 12."],
+   ["−6 m/s²","−6 m/s je změna rychlosti za celý děj. Vyděl ji třemi sekundami."],
+   ["−2 m/s²","Rozdíl 6 − 12 = −6 m/s dělíš třemi sekundami."]
+  ]]
+ ],
+ 4: [
+  ["Kámen pustíš z klidu. Jakou má po 3 s rychlost dolů při g = 10 m/s²?",2,[
+   ["10 m/s","Rychlost roste o 10 m/s každou sekundu. Počítej tři takové přírůstky."],
+   ["45 m/s","Výpočet gt²/2 dává dráhu v metrech. Pro rychlost použij gt."],
+   ["30 m/s","Rychlost dolů je gt = 10 × 3 = 30 m/s."]
+  ]],
+  ["Jak daleko spadne od puštění za 3 s při g = 10 m/s²?",0,[
+   ["45 m","Průměrná rychlost je 15 m/s. Za 3 s tedy urazí 45 m."],
+   ["90 m","Použila jsi konečnou rychlost 30 m/s po celý pád. Rychlost ale roste z nuly."],
+   ["30 m","Číslo 30 vychází pro rychlost po 3 s a má jednotku m/s."]
+  ]],
+  ["Dvě kuličky různé hmotnosti pustíš zároveň ze stejné výšky. Odpor vzduchu zanedbej. Která dopadne první?",1,[
+   ["Těžší","V modelu volného pádu mají obě stejné tíhové zrychlení."],
+   ["Dopadnou současně","Startují se stejnou rychlostí ze stejné výšky a mají stejné g."],
+   ["Lehčí","Hmotnost v rovnici s = gt²/2 nevystupuje."]
+  ]]
+ ],
+ 5: [
+  ["Řeka je široká 48 m. Člun míří kolmo k břehu rychlostí 3 m/s vůči vodě a proud má 2 m/s. Jak dlouho pluje?",2,[
+   ["24 s","Rychlost 2 m/s patří směru po proudu. Přes řeku rozhoduje příčná složka."],
+   ["9,6 s","3 a 2 m/s jsou kolmé složky. Pro překonání šířky použij jen příčnou složku."],
+   ["16 s","Čas přeplutí je šířka dělená příčnou rychlostí, tedy 48/3."]
+  ]],
+  ["O kolik metrů snese proud tentýž člun?",1,[
+   ["48 m","To je šířka řeky. Posun po proudu má vlastní rychlost 2 m/s."],
+   ["32 m","Proud působí po celých 16 s a snese člun o 2 × 16 = 32 m."],
+   ["16 m","16 je čas v sekundách. Převeď ho na vzdálenost násobením rychlostí proudu."]
+  ]],
+  ["Míček opustí vodorovnou hranu rychlostí 5 m/s a dopadne za 2 s. Jak daleko dopadne ve vodorovném směru?",0,[
+   ["10 m","Vodorovná rychlost zůstává stejná, takže x = 5 × 2 = 10 m."],
+   ["20 m","Pro vodorovnou složku použij rychlost 5 m/s. Tíhové zrychlení patří svislé složce."],
+   ["5 m","5 m/s je rychlost. Míček ji udržuje dvě sekundy."]
+  ]]
+ ],
+ 6: [
+  ["Kotouč se otočí jednou za 0,5 s. Jaká je velikost jeho úhlové rychlosti?",1,[
+   ["2 rad/s","2 je frekvence v Hz. Každá z těch dvou otáček má 2π radiánů."],
+   ["4π rad/s","Jedna otáčka má 2π rad. Po vydělení 0,5 s vyjde 4π rad/s."],
+   ["π rad/s","Zřejmě jsi úhel vynásobila periodou. Úhel vyděl časem."]
+  ]],
+  ["Bod leží 0,25 m od osy. Kotouč má úhlovou rychlost 8 rad/s. Jaká je obvodová rychlost bodu?",2,[
+   ["32 m/s","32 vychází z dělení poloměrem. Pro obvodovou rychlost použij v = ωr."],
+   ["8 m/s","8 je úhlová rychlost v rad/s. Obvodová rychlost závisí i na poloměru."],
+   ["2 m/s","Vynásob 8 rad/s poloměrem 0,25 m. Vyjdou 2 m/s."]
+  ]],
+  ["Na stejném kotouči se jeden bod přesune do dvojnásobné vzdálenosti od osy. Co se změní?",0,[
+   ["Obvodová rychlost se zdvojnásobí, úhlová zůstane stejná","Oba body se otočí za stejný čas. Při větším poloměru bod urazí delší oblouk."],
+   ["Zdvojnásobí se obě rychlosti","Na pevném kotouči mají všechny body stejnou úhlovou rychlost."],
+   ["Úhlová rychlost se zdvojnásobí, obvodová zůstane stejná","Zvětšení poloměru mění v = ωr, úhlová rychlost kotouče zůstává stejná."]
+  ]]
+ ],
+ 7: [
+  ["Kam míří dostředivé zrychlení na kruhové dráze?",1,[
+   ["Po tečně","Po tečně míří okamžitá rychlost."],
+   ["Do středu kružnice","Zrychlení směřující dovnitř mění směr rychlosti."],
+   ["Od středu kružnice","Zrychlení se zde jmenuje dostředivé právě proto, že míří dovnitř."]
+  ]],
+  ["Cyklista jede 10 m/s v zatáčce o poloměru 20 m. Jaké je dostředivé zrychlení?",2,[
+   ["0,5 m/s²","Dělíš samotnou rychlost. Ve vztahu je její druhá mocnina."],
+   ["10 m/s²","Dosazuj zvlášť rychlost i poloměr do v²/r."],
+   ["5 m/s²","Vyjde 10²/20 = 5 m/s²."]
+  ]],
+  ["Co se stane s dostředivým zrychlením při dvojnásobné rychlosti a stejném poloměru?",0,[
+   ["Zvětší se čtyřikrát","Zrychlení závisí na v² a (2v)² = 4v²."],
+   ["Zvětší se dvakrát","Závislost je kvadratická. Umocni i dvojku."],
+   ["Zmenší se na polovinu","Větší rychlost znamená rychlejší změnu směru. Rychlost je v čitateli vztahu."]
+  ]]
+ ],
+ 8: [
+  ["Vozík jede rovně stálou rychlostí. Jaká je výslednice sil?",0,[
+   ["Nulová","Stálá rychlost v přímce znamená nulové zrychlení, a tedy nulovou výslednici."],
+   ["Míří dopředu","Dopředu může působit jednotlivá síla. Výslednice všech sil je při nulovém zrychlení nulová."],
+   ["Míří dozadu","Výslednice dozadu by zrychlovala vozík proti směru jeho jízdy."]
+  ]],
+  ["Vozík o hmotnosti 5 kg táhneš silou 25 N doprava. Odpor je 10 N doleva. Jak zrychlí?",2,[
+   ["5 m/s² doprava","25 N je tah. Před dělením hmotností odečti odpor."],
+   ["7 m/s² doprava","Síly působí opačně. Jejich velikosti odečti."],
+   ["3 m/s² doprava","Výslednice je 25 − 10 = 15 N. Po vydělení 5 kg vyjde 3 m/s²."]
+  ]],
+  ["Bruslař A tlačí na bruslaře B silou 100 N doprava. Jak působí B na A?",1,[
+   ["100 N doprava","Dvojice sil při vzájemném působení má opačné směry."],
+   ["100 N doleva","Podle třetího zákona jsou velikosti stejné a směry opačné."],
+   ["Záleží na hmotnosti B","Hmotnost ovlivňuje zrychlení. Dvojice sil má stejnou velikost bez ohledu na hmotnost."]
+  ]]
+ ],
+ 9: [
+  ["Vozík 3 kg jede doleva rychlostí 4 m/s. Doprava je kladný směr. Jaká je jeho hybnost?",2,[
+   ["+12 kg·m/s","Velikost vychází. Záporné znaménko označuje pohyb doleva."],
+   ["−4 kg·m/s","−4 m/s je rychlost. Pro hybnost ji vynásob hmotností."],
+   ["−12 kg·m/s","Vynásob 3 kg rychlostí −4 m/s."]
+  ]],
+  ["Míček má hybnost +2 kg·m/s a po odrazu −1 kg·m/s. Jaká je změna?",1,[
+   ["−1 kg·m/s","To je konečná hybnost. Od ní odečti počáteční."],
+   ["−3 kg·m/s","Změna je −1 − (+2) = −3 kg·m/s."],
+   ["+3 kg·m/s","Odečetla jsi v opačném pořadí. Změna je konečný stav minus počáteční."]
+  ]],
+  ["Výsledná síla 6 N působí stejným směrem 0,5 s. O kolik se změní hybnost v tomto směru?",0,[
+   ["3 kg·m/s","Impulz je 6 × 0,5 = 3 N·s, což jsou 3 kg·m/s."],
+   ["12 kg·m/s","Tady sílu časem násobíš. Dělení by odpovídalo jiné veličině."],
+   ["6 kg·m/s","Číslo 6 patří síle. Pro změnu hybnosti musíš započítat dobu působení."]
+  ]]
+ ],
+ 10: [
+  ["Kdy se celková hybnost soustavy zachovává?",1,[
+   ["Kdykoli se tělesa srazí","Při srážce musí být výsledný vnější impulz nulový nebo zanedbatelný."],
+   ["Když je výsledný vnější impulz nulový","Vnitřní síly mohou měnit hybnosti těles jednotlivě, jejich součet se zachová."],
+   ["Pouze když se tělesa spojí","Zákon platí i při odrazu, pokud je výsledný vnější impulz nulový."]
+  ]],
+  ["Vozík 2 kg jede 6 m/s a spojí se se stojícím vozíkem 4 kg. Jaká je společná rychlost?",0,[
+   ["2 m/s","Počátečních 12 kg·m/s dělíš společnou hmotností 6 kg."],
+   ["3 m/s","Používáš prostý průměr rychlostí. Vozíky mají různé hmotnosti."],
+   ["6 m/s","Takovou rychlost měl lehčí vozík před srážkou. Po spojení se jeho hybnost rozdělí na větší hmotnost."]
+  ]],
+  ["Dva stojící bruslaři se odtlačí. První má potom hybnost 30 kg·m/s doprava. Jakou má druhý?",2,[
+   ["30 kg·m/s doprava","Součet by vzrostl z nuly na 60 kg·m/s. Hybnosti se musejí vyrušit."],
+   ["0 kg·m/s","Počáteční součet je nula. Aby zůstal nulový, druhý bruslař potřebuje opačnou hybnost."],
+   ["30 kg·m/s doleva","Obě hybnosti mají stejnou velikost a opačný směr, takže jejich součet je nula."]
+  ]]
+ ],
+ 11: [
+  ["Normálová síla na klouzající krabici je 80 N. Součinitel smykového tření je 0,25. Jak velké je tření?",2,[
+   ["80 N","To je normálová síla. Tření získáš násobením součinitelem."],
+   ["320 N","Součinitelem ses pokusila dělit. Vztah je Fₜ = μN."],
+   ["20 N","Velikost smykového tření je 0,25 × 80 = 20 N."]
+  ]],
+  ["Tlačíš na stojící krabici silou 12 N. Maximum statického tření je 20 N. Jak velká je právě teď třecí síla?",0,[
+   ["12 N","Statické tření se přizpůsobí tahu a vyrovná ho, dokud nepřekročíš maximum."],
+   ["20 N","20 N je horní hranice. Při tahu 12 N stačí třecí síla 12 N."],
+   ["0 N","Krabice stojí díky tomu, že statické tření vyrovnává působící sílu."]
+  ]],
+  ["Krabice klouže po vodorovné podlaze doprava. Kam míří smykové tření od podlahy?",1,[
+   ["Doprava","To je směr klouzání krabice. Tření míří proti němu."],
+   ["Doleva","Tření od podlahy působí proti klouzání krabice doprava."],
+   ["Svisle nahoru","Nahoru míří normálová síla. Tření působí podél povrchu."]
+  ]]
+ ]
+};
+function appendQuizzes(chapter,sets,id,intro){
 const quizzes=document.createElement("section");
 quizzes.className="quizzes screen-only";
-quizzes.id="testy";
-quizzes.innerHTML="<h3>Závěrečné testy</h3><p>V každém testu vyber tři odpovědi podle grafu. Po kontrole se u každé otázky zobrazí vysvětlení. Zkus pak další graf.</p>";
-quizSets.forEach(({title,graph,caption,questions,correct})=>{
+quizzes.id=id;
+quizzes.innerHTML="<h3>"+(sets.length>1?"Závěrečné testy":"Závěrečný test")+"</h3><p>"+intro+"</p>";
+sets.forEach(({title,graph,caption,questions,correct})=>{
  const test=document.createElement("details");
  test.className="quiz";
  test.innerHTML=`
  <summary>${title}</summary>
- <figure><canvas width="840" height="320" role="img" aria-label="${caption}"></canvas></figure>
+ ${graph?`<figure><canvas width="840" height="320" role="img" aria-label="${caption}"></canvas></figure>`:""}
  <form>
  ${questions.map(([question,choices],i)=>`<fieldset>
   <legend>${i+1}. ${question}</legend>
@@ -596,7 +795,7 @@ quizSets.forEach(({title,graph,caption,questions,correct})=>{
  <button type="reset" class="secondary">Zkusit znovu</button>
  <p class="quiz-score" role="status"></p></form>`;
  quizzes.append(test);
- illustration(test.querySelector("canvas"),2,graph);
+ if(graph)illustration(test.querySelector("canvas"),2,graph);
  const form=test.querySelector("form");
  const messages=[...form.querySelectorAll(".quiz-feedback")];
  const score=form.querySelector(".quiz-score");
@@ -617,8 +816,18 @@ quizSets.forEach(({title,graph,caption,questions,correct})=>{
   score.textContent="";
  });
 });
-chapters[2].append(quizzes);
-chapters[2].querySelector(".explanation").insertAdjacentHTML("beforebegin", '<p class="screen-only"><a href="#testy">Přejít na závěrečné testy</a></p>');
+chapter.append(quizzes);
+chapter.querySelector(".explanation").insertAdjacentHTML("beforebegin",
+ '<p class="screen-only"><a href="#'+id+'">'+(sets.length>1?"Přejít na závěrečné testy":"Přejít na závěrečný test")+'</a></p>');
+}
+appendQuizzes(chapters[2],quizSets,"testy","V každém testu vyber tři odpovědi podle grafu. Po kontrole se u každé otázky zobrazí vysvětlení.");
+Object.entries(chapterQuizzes).forEach(([n,items])=>{
+ appendQuizzes(chapters[Number(n)-1],[{
+  title:"Otevřít test",
+  questions:items.map(([question,,choices])=>[question,choices]),
+  correct:items.map(([,correct])=>correct)
+ }],"testy-"+n,"Vyber tři odpovědi a pak si prohlédni vysvětlení.");
+});
 const simulator=chapters[2];
 const sliders=[...simulator.querySelectorAll('input[type="range"]')];
 function updateGraph(){
@@ -633,7 +842,9 @@ sliders.forEach(slider=>slider.addEventListener("input",updateGraph));
 updateGraph();
 function selectChapter(){
  if((["#slovnik","#veliciny","#pohyb","#sily"].includes(location.hash) || /^#pojem-\d+$/.test(location.hash)) && chapters.some(chapter=>chapter.hidden)) return;
- const requested=location.hash==="#testy"?3:Number(location.hash.replace("#lekce-",""));
+ const testTarget=location.hash==="#testy"?quizzes:document.getElementById(location.hash.slice(1));
+ const targetChapter=testTarget?.classList.contains("quizzes")?testTarget.closest(".lesson"):null;
+ const requested=Number((targetChapter?.id||location.hash).replace("#","").replace("lekce-",""));
  const current=Number.isInteger(requested)&&requested>=1&&requested<=data.length?requested:3;
  chapters.forEach((chapter,i)=>chapter.hidden=i!==current-1);
  [...toc.querySelectorAll("a")].forEach((a,i)=>i===current-1?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
@@ -641,7 +852,7 @@ function selectChapter(){
  if(requested===current){
   const lesson=chapters[current-1];
   lesson.querySelector("h2").focus({preventScroll:true});
-  (location.hash==="#testy"?quizzes:lesson).scrollIntoView();
+  (targetChapter?testTarget:lesson).scrollIntoView();
  }
 }
 window.addEventListener("hashchange",selectChapter);
@@ -660,6 +871,9 @@ window.addEventListener("afterprint",()=>{
 document.querySelector("#print").addEventListener("click",()=>window.print());
 </script>
 </body></html>
+
+
+
 
 
 
