@@ -203,7 +203,7 @@ figure{margin:1rem 0;background:white;border:1px solid var(--line);border-radius
       ],
       [
         "Kotouč se točí 120 ot/min. Porovnej rychlosti bodů 0,10 m a 0,25 m od středu.",
-        "Převeď otáčky na sekundy: 120/60 = 2 ot/s, tedy f = 2 Hz a T = 0,5 s.|Oba body mají stejnou úhlovou rychlost ω = 2π × 2 = 4π rad/s.|Z v = ωr vyjde blíže středu 4π × 0,10 ≈ 1,26 m/s a dál 4π × 0,25 ≈ 3,14 m/s."
+        "Převeď 120 ot/min na otáčky za sekundu: 120 ÷ 60 = 2 ot/s. Kotouč stihne dvě otáčky za sekundu, takže jedna trvá T = 1 ÷ 2 = 0,5 s. Oba body mají stejnou periodu, protože leží na stejném kotouči.|Pro bližší bod dosaď do v = 2πr/T: v = (2π × 0,10 m) / 0,5 s ≈ 1,26 m/s.|Pro vzdálenější bod použij stejnou periodu: v = (2π × 0,25 m) / 0,5 s ≈ 3,14 m/s. Poloměr je 2,5krát větší, proto je 2,5krát větší i obvodová rychlost."
       ]
     ],
     "Kolo se otáčí rychlostí 90 ot/min. Kolik otáček udělá za 12 s?",
@@ -528,6 +528,7 @@ extraPractice.innerHTML=`<h3>Další procvičování · pohyb po kružnici</h3>
  <details><summary>Ukázat postup</summary><p>${solution}</p></details>
  <p class="print-only"><strong>Kontrola po vyřešení.</strong> ${solution}</p></section>`).join("")}`;
 chapters[5].append(extraPractice);
+chapters[5].querySelector(".explanation").insertAdjacentHTML("beforebegin", '<p class="screen-only"><a href="#procvicovani-kruznice">Přejít na další procvičování</a></p>');
 extraPractice.querySelectorAll(".practice").forEach((section,i)=>{
  bindAnswer(section.querySelector("form"),section.querySelector(".feedback"),circlePractice[i][2]);
 });
@@ -842,8 +843,8 @@ sliders.forEach(slider=>slider.addEventListener("input",updateGraph));
 updateGraph();
 function selectChapter(){
  if((["#slovnik","#veliciny","#pohyb","#sily"].includes(location.hash) || /^#pojem-\d+$/.test(location.hash)) && chapters.some(chapter=>chapter.hidden)) return;
- const testTarget=location.hash==="#testy"?quizzes:document.getElementById(location.hash.slice(1));
- const targetChapter=testTarget?.classList.contains("quizzes")?testTarget.closest(".lesson"):null;
+ const target=document.getElementById(location.hash.slice(1));
+ const targetChapter=target?.closest(".lesson");
  const requested=Number((targetChapter?.id||location.hash).replace("#","").replace("lekce-",""));
  const current=Number.isInteger(requested)&&requested>=1&&requested<=data.length?requested:3;
  chapters.forEach((chapter,i)=>chapter.hidden=i!==current-1);
@@ -852,7 +853,7 @@ function selectChapter(){
  if(requested===current){
   const lesson=chapters[current-1];
   lesson.querySelector("h2").focus({preventScroll:true});
-  (targetChapter?testTarget:lesson).scrollIntoView();
+  (target||lesson).scrollIntoView();
  }
 }
 window.addEventListener("hashchange",selectChapter);
@@ -871,6 +872,7 @@ window.addEventListener("afterprint",()=>{
 document.querySelector("#print").addEventListener("click",()=>window.print());
 </script>
 </body></html>
+
 
 
 
